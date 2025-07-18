@@ -1,0 +1,48 @@
+/* Menghilangkan margin dan padding default dari browser */
+html,
+body {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #eee;
+}
+
+/* Mengatur kontainer utama Swiper agar memenuhi seluruh layar */
+.mySwiper {
+  width: 100%;
+  height: 100vh; /* Ini adalah kunci untuk membuat slider memenuhi tinggi layar */
+}
+
+/* Styling untuk setiap slide */
+.swiper-slide {
+  text-align: center;
+  font-size: 18px;
+
+  /* Pusatkan konten di dalam slide */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Memberi warna latar belakang berbeda untuk setiap slide agar mudah dibedakan */
+.swiper-slide:nth-child(1) {
+  background-color: #a7c5eb;
+}
+.swiper-slide:nth-child(2) {
+  background-color: #f2a6a6;
+}
+.swiper-slide:nth-child(3) {
+  background-color: #b3e2b3;
+}
+.swiper-slide:nth-child(4) {
+  background-color: #f7d59c;
+}
+
+.slide-content {
+  color: #333;
+  padding: 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
