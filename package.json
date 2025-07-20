@@ -4,13 +4,14 @@
   "description": "A modern theme for IT & Software solutions",
   "author": "themfisher",
   "license": "UNLICENSED",
-  "packageManager": "yarn@1.22.22",
+  "packageManager": "pnpm@9.14.4",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
     "preview": "astro preview",
-    "format": "prettier -w ./src"
+    "format": "prettier -w ./src",
+    "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
