@@ -1,17 +1,15 @@
 {
-  "name": "jurumiyah",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "safeshield-astro",
+  "version": "2.1.0",
+  "description": "A modern theme for IT & Software solutions",
+  "author": "themfisher",
+  "license": "UNLICENSED",
+  "packageManager": "yarn@1.22.22",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "packageManager": "pnpm@10.13.1",
   "dependencies": {
     "@astrojs/mdx": "^4.3.1",
     "@astrojs/react": "^4.3.0",
