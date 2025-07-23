@@ -19,12 +19,12 @@
   },
   "fonts": {
     "font_family": {
-      "primary": "Almarai:wght@400;500;600",
-      "primary_type": "Inter-Medium, Inter Placeholder, sans-serif",
-      "secondary": "Outfit:wght@400;500;600",
-      "secondary_type": "Inter-Medium, Inter Placeholder, sans-serif",
+      "primary": "JetBrains+Mono:wght@400;700",
+      "primary_type": "JetBrains Mono, monospace",
+      "secondary": "Amiri:wght@400;700",
+      "secondary_type": "Amiri, serif",
       "tertiary": "Roboto-Mono:wght@400;500;600",
-      "tertiary_type": "Inter-Medium, Inter Placeholder, sans-serif"
+      "tertiary_type": "Roboto Mono, monospace"
     },
     "font_size": { "base": "16", "scale": "1.2" }
   }

@@ -61,3 +61,15 @@ code {
 blockquote > p {
   @apply my-0!;
 }
+:lang(ar) {
+  font-family: 'Amiri', serif;
+  direction: rtl;
+}
+:lang(en) {
+  font-family: 'JetBrains Mono', monospace;
+  direction: ltr;
+}
+:lang(ar) {
+  font-family: 'Amiri', serif;
+  direction: rtl;
+}
