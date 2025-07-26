@@ -8,7 +8,7 @@ import type { CollectionEntry, CollectionKey } from 'astro:content';
 import { getEntry, getCollection } from 'astro:content';
 
 const blogIndex = (await getEntry('news' as any, '-index')) as CollectionEntry<'news'>;
-const { title, meta_title, description, hero } = (blogIndex as any).data;
+const { title, meta_title, description, hero, date } = (blogIndex as any).data;
 
 const allNewsPosts = await getCollection('news');
 
