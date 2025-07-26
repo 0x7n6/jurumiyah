@@ -1,17 +1,19 @@
 ---
 // src/pages/index.astro
-import Hero from "@/components/home/Hero.astro";
-import Features from "@/components/home/Features.astro";
-import FromJurumiyah from "@/components/home/FromJurumiyah.astro";
-import Matn from "@/components/home/Matn.astro";
-import Qawaid from "@/components/home/Qawaid.astro";
-import Connection from "@/components/home/Connection.astro";
-import Collaborate from "@/components/home/Collaborate.astro";
+import Hero from '@/components/home/Hero.astro';
+import Features from '@/components/home/Features.astro';
+import FromJurumiyah from '@/components/home/FromJurumiyah.astro';
+import Matn from '@/components/home/Matn.astro';
+import Qawaid from '@/components/home/Qawaid.astro';
+import Connection from '@/components/home/Connection.astro';
+import Collaborate from '@/components/home/Collaborate.astro';
+import Base from '@/layouts/Base.astro';
 
-const title = "من عرف حدّ الكلام، أدرك سرّ البیان";
-const subtitle = "Menghubungkan Kaidah Untuk Membangun Makna";
+const title = 'من عرف حدّ الكلام، أدرك سرّ البیان';
+const subtitle = 'Menghubungkan Kaidah Untuk Membangun Makna';
 ---
-<Layout>
+
+<Base>
   <Hero title={title} subtitle={subtitle} />
   <Features />
   <FromJurumiyah />
@@ -19,4 +21,4 @@ const subtitle = "Menghubungkan Kaidah Untuk Membangun Makna";
   <Qawaid />
   <Connection />
   <Collaborate />
-</Layout>
+</Base>

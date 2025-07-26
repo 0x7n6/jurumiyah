@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "Safe Shield - SaaS & Tailwind Template for IT Industry",
-    "base_url": "https://safeshield-astro.vercel.app",
+    "base_url": "http://localhost:4321",
     "base_path": "/",
     "trailing_slash": false,
     "favicon": "/images/favicon.png",
