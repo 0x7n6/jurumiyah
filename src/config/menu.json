@@ -5,8 +5,20 @@
       "url": "/"
     },
     {
-      "name": "Pricing",
-      "url": "/pricing"
+      "name": "Qawaid",
+      "url": "/Qawaid"
+    },
+    {
+      "name": "Matn",
+      "url": "/Matn"
+    },
+    {
+      "name": "About",
+      "url": "/about"
+    },
+    {
+      "name": "Contact",
+      "url": "/contact"
     },
     {
       "name": "All Pages",
@@ -54,15 +66,15 @@
   ],
   "footer": [
     {
-      "title": "Home",
+      "title": "Main Page",
       "children": [
         {
-          "name": "About",
-          "url": "/contact"
+          "name": "Home",
+          "url": "/"
         },
         {
-          "name": "Benefit",
-          "url": "/"
+          "name": "About",
+          "url": "/about"
         },
         {
           "name": "Contact Us",
