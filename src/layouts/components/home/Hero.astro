@@ -1,47 +1,42 @@
 ---
-// src/components/home/Hero.astro
-const title = "من عرف حدّ الكلام، أدرك سرّ البیان";
-const subtitle = "Menghubungkan Kaidah Untuk Membangun Makna";
+import config from "@/config/config.json";
+import { markdownify } from "@/lib/utils/textConverter";
+import type { CollectionEntry } from "astro:content";
+import ClientLogoSlider from "./ClientLogoSlider.astro";
+
+type Props = {
+  hero: CollectionEntry<"homepage">["data"]["hero"];
+};
+
+const { hero } = Astro.props;
 ---
 
-<section class="py-16 bg-gray-100">
-    <div class="container mx-auto text-center">
-        <h1 class="text-4xl font-bold text-gray-800 mb-4">{title}</h1>
-        <p class="text-xl text-gray-600 mb-6">{subtitle}</p>
-        <input
-            type="text"
-            placeholder="Search qawaid, istilah..."
-            class="w-full max-w-md mx-auto px-4 py-2 border rounded-md"
-        />
-    </div>
-</section>
 <section class="py-20 bg-gradient-to-br from-gray-100 via-white to-gray-100">
-    <div class="container mx-auto text-center px-4">
-        <h1
-            class="text-4xl md:text-5xl font-bold text-gray-800 mb-6 leading-tight"
-        >
-            {title}
-        </h1>
-        <p class="text-lg md:text-xl text-gray-600 mb-8">
-            {subtitle}
-        </p>
+  <div class="container mx-auto text-center px-4 py-16">
+    <h1
+      set:html={markdownify(hero.title)}
+      class="text-4xl md:text-6xl font-bold text-gray-800 mb-6 leading-tight font-secondary"
+    />
+    <p class="text-lg md:text-xl text-gray-600 mb-8">
+      {markdownify(hero.content)}
+    </p>
 
-        <!-- Search bar -->
-        <input
-            type="text"
-            placeholder="Cari qawaid atau istilah..."
-            class="w-full max-w-md mx-auto px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600 transition"
-        />
-    </div>
+    <!-- Search bar -->
+    <input
+      type="text"
+      placeholder="Search ..."
+      class="w-full max-w-md mx-auto px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-blue-300 focus:ring-2 transition"
+    />
+  </div>
 </section>
 <section class="py-20 bg-gray-100">
-    <div class="container mx-auto text-center">
-        <p
-            lang="ar"
-            dir="rtl"
-            class="text-right font-secondary text-2xl leading-loose text-gray-900"
-        >
-            الكلام الفاعل المفعول المصدر
-        </p>
-    </div>
+  <div class="container mx-auto text-center">
+    <p
+      lang="ar"
+      dir="rtl"
+      class="text-right font-secondary text-2xl leading-loose text-gray-900"
+    >
+      الكلام الفاعل و المفعول اللمصدر
+    </p>
+  </div>
 </section>

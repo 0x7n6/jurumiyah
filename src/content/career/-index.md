@@ -1,5 +1,5 @@
 ---
-title: "Career"
+title: "Jurumiyah - ID | Career"
 meta_title: ""
 description: "This is career page"
 hero:
