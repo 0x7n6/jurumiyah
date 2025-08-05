@@ -19,49 +19,6 @@
     {
       "name": "Contact",
       "url": "/contact"
-    },
-    {
-      "name": "All Pages",
-      "url": "",
-      "hasChildren": true,
-      "children": [
-        {
-          "name": "Features",
-          "url": "/feature"
-        },
-        {
-          "name": "News",
-          "url": "/news"
-        },
-        {
-          "name": "Customer Story",
-          "url": "/story"
-        },
-        {
-          "name": "Contact",
-          "url": "/contact"
-        },
-        {
-          "name": "Careers",
-          "url": "/career"
-        },
-        {
-          "name": "Book a Demo",
-          "url": "/demo"
-        },
-        {
-          "name": "Privacy",
-          "url": "/privacy"
-        },
-        {
-          "name": "Terms",
-          "url": "/terms"
-        },
-        {
-          "name": "404",
-          "url": "/404"
-        }
-      ]
     }
   ],
   "footer": [
