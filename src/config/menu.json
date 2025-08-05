@@ -5,64 +5,33 @@
       "url": "/"
     },
     {
-      "name": "Pricing",
-      "url": "/pricing"
+      "name": "Qawaid",
+      "url": "/Qawaid"
     },
     {
-      "name": "All Pages",
-      "url": "",
-      "hasChildren": true,
-      "children": [
-        {
-          "name": "Features",
-          "url": "/feature"
-        },
-        {
-          "name": "News",
-          "url": "/news"
-        },
-        {
-          "name": "Customer Story",
-          "url": "/story"
-        },
-        {
-          "name": "Contact",
-          "url": "/contact"
-        },
-        {
-          "name": "Careers",
-          "url": "/career"
-        },
-        {
-          "name": "Book a Demo",
-          "url": "/demo"
-        },
-        {
-          "name": "Privacy",
-          "url": "/privacy"
-        },
-        {
-          "name": "Terms",
-          "url": "/terms"
-        },
-        {
-          "name": "404",
-          "url": "/404"
-        }
-      ]
+      "name": "Matn",
+      "url": "/Matn"
+    },
+    {
+      "name": "About",
+      "url": "/about"
+    },
+    {
+      "name": "Contact",
+      "url": "/contact"
     }
   ],
   "footer": [
     {
-      "title": "Home",
+      "title": "Main Page",
       "children": [
         {
-          "name": "About",
-          "url": "/contact"
+          "name": "Home",
+          "url": "/"
         },
         {
-          "name": "Benefit",
-          "url": "/"
+          "name": "About",
+          "url": "/about"
         },
         {
           "name": "Contact Us",

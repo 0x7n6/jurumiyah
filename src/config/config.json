@@ -1,6 +1,6 @@
 {
   "site": {
-    "title": "Safe Shield - SaaS & Tailwind Template for IT Industry",
+    "title": "Jurumiyah - ID",
     "base_url": "http://localhost:4321",
     "base_path": "/",
     "trailing_slash": false,
@@ -8,12 +8,12 @@
     "logo": "/images/logo.png",
     "logo_width": "126",
     "logo_height": "51",
-    "logo_text": "safeshield"
+    "logo_text": "Jurumiyah - ID"
   },
 
   "settings": {
     "sticky_header": false,
-    "default_theme": "system",
+    "default_theme": "dark",
     "pagination": 2,
     "summary_length": 100,
     "blog_folder": "news"
@@ -21,7 +21,7 @@
 
   "params": {
     "contact_form_action": "#",
-    "copyright": "Copyright © 2024. All Rights Reserved"
+    "copyright": "Copyright © 2024 0x7n8. All Rights Reserved"
   },
 
   "subscribe": {
@@ -36,14 +36,14 @@
   },
 
   "navigation_button": {
-    "enable": true,
+    "enable": false,
     "label": "Get This Template",
     "link": "https://themefisher.com/products/safeshield-astro"
   },
 
   "metadata": {
-    "meta_author": "Themefisher",
+    "meta_author": "Jurumiyah",
     "meta_image": "/images/og-image.png",
-    "meta_description": "Sass theme for Astro"
+    "meta_description": "Jurumiyah - ID | Menghubungkan Kaidah untuk Membangun Makna"
   }
 }
