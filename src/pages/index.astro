@@ -8,14 +8,23 @@ import Qawaid from "@/components/home/Qawaid.astro";
 import Connection from "@/components/home/Connection.astro";
 import Collaborate from "@/components/home/Collaborate.astro";
 import Base from "@/layouts/Base.astro";
+import type { CollectionEntry } from "astro:content";
+import { getEntry } from "astro:content";
+
+const home = (await getEntry(
+    "homepage",
+    "-index",
+)) as CollectionEntry<"homepage">;
+
+const { hero } = home.data;
 ---
 
 <Base>
-  <Hero />
-  <Features />
-  <FromJurumiyah />
-  <Matn />
-  <Qawaid />
-  <Connection />
-  <Collaborate />
+    <Hero hero={hero} />
+    <Features />
+    <FromJurumiyah />
+    <Matn />
+    <Qawaid />
+    <Connection />
+    <Collaborate />
 </Base>
