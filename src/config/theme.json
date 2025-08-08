@@ -3,7 +3,8 @@
     "default": {
       "theme_color": {
         "primary": "#1C1D21",
-        "secondary": "#BB3030",
+        "background": "#212121",
+        "secondary": "#DD3030",
         "tertiary": "#888381",
         "accent": "#D7D1B5",
         "body": "#0A0A0A",
@@ -14,7 +15,7 @@
       "text_color": {
         "text": "#F9F9F9",
         "text-dark": "#0A0A0A",
-        "text-light": "#F0FAFA"
+        "text-light": "#F9F9F9"
       }
     }
   },

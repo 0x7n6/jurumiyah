@@ -7,7 +7,7 @@ hero:
   title: "من عرف حدّ الكلام، أدرك سرّ البیان"
   content: "Menghubungkan Kaidah Untuk Membangun Makna"
   form:
-    placeholder: "Enter your email"
+    placeholder: "Search..."
     label: "Sign Up"
     subtitle: "Join our newsletter"
   clients:
