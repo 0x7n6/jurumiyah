@@ -5,7 +5,8 @@ meta_title: "من عرف حدّ الكلام، أدرك سرّ البیان"
 
 hero:
   title: "من عرف حدّ الكلام، أدرك سرّ البیان"
-  content: "Menghubungkan Kaidah Untuk Membangun Makna"
+  image: "/images/base_bg.jpg"
+  subtitle: "Menghubungkan Kaidah Untuk Membangun Makna"
   form:
     placeholder: "Search..."
     label: "Sign Up"
@@ -14,18 +15,13 @@ hero:
     title: "Our Clients"
     logos: []
 
-feature:
-  title: "Our Features"
-  content: "Discover the key features that make our platform unique."
-  image: "/images/placeholder.png"
+whatwedo:
+  title: "What we do?"
+  image: "/images/kalam.png"
   features:
     - "Think: Belajar nahwu bukan sekadar hafalan, tapi pemahaman konsep."
     - "Search: Telusuri kaidah dengan sistem pencarian kata kunci."
     - "Connect: Temukan hubungan antar konsep dengan referensi silang."
-  button:
-    enable: false
-    label: ""
-    link: ""
 
 demo:
   title: "Platform Demo"
