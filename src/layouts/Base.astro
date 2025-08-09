@@ -10,7 +10,6 @@ import { AstroFont } from "astro-font";
 import { ClientRouter } from "astro:transitions";
 import "aos/dist/aos.css";
 import "swiper/css";
-import ImageMod from "@/components/ImageMod.astro";
 
 // font families
 const pf = theme.fonts.font_family.primary;
@@ -186,21 +185,8 @@ const { title, meta_title, description, image, noindex, canonical } =
   <body>
     <Header />
     <TwSizeIndicator />
-    <main id="main-content relative">
-      <!-- <div -->
-      <!--   data-aos="fade-in" -->
-      <!--   data-aos-duration="2000" -->
-      <!--   class="absolute md:top-0 transform md:translate-y-[-10%]" -->
-      <!-- > -->
-      <ImageMod
-        src="/images/base_bg.png"
-        alt="background"
-        class="absolute left-0 md:top-0 transform w-full opacity-40 bg-cover -z-50 md:translate-y-[-25%]"
-        width={0}
-        height={0}
-      />
-      <!-- </div> -->
-      <slot class="relative" />
+    <main id="main-content relative h-auto">
+      <slot />
       <script>
         import AOS from "aos";
 
