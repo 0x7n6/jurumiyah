@@ -24,7 +24,10 @@ const { data } = Astro.props;
     <div
       class="px-14 md:px-0 mt-5 flex flex-col justify-center align-center text-center lg:text-left"
     >
-      <h1 class="text-5xl lg:text-6xl" set:html={markdownify(data.title)} />
+      <h1
+        class="text-5xl lg:text-6xl font-bold"
+        set:html={markdownify(data.title)}
+      />
       <hr class="sm:mb-12 md:mt-0 md:mb-12" />
       <ul class="sm:mt-0 lg:mt-0 mt-8 flex flex-col gap-8">
         {
