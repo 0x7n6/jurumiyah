@@ -4,10 +4,10 @@
     "base_url": "http://localhost:4321",
     "base_path": "/",
     "trailing_slash": false,
-    "favicon": "/images/favicon.png",
-    "logo": "/images/logo.png",
-    "logo_width": "126",
-    "logo_height": "51",
+    "favicon": "/images/favicon.ico",
+    "logo": "/images/7n8.svg",
+    "logo_width": "80",
+    "logo_height": "80",
     "logo_text": "Jurumiyah - ID"
   },
 
