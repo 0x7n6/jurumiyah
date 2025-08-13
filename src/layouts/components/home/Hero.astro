@@ -12,9 +12,10 @@ const subtitle = hero.subtitle;
 
 const highlightSubs = subtitle.split(" ").slice(0, 2).join(" ");
 const subs = subtitle.split(" ").slice(2).join(" ");
+const image = hero.image;
 ---
 
-<section class=`bg-[url('${hero.image}')] bg-cover bg-center`>
+<section class=`bg-[url('${image}')] bg-cover bg-center`>
   <div class="py-56 bg-black/70 h-full">
     <div class="container mx-auto text-center px-4 py-16">
       <h1
