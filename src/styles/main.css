@@ -21,9 +21,12 @@
 
 @theme {
   --breakpoint-sm: 540px;
-
+  --color-secondary: #dd3030;
+  --color-primary: #1c1d21;
+  --color-background: #212121;
+  --color-tertiary: #888381;
+  --color-accent: #d7d1b5;
   --shadow: 0px 4px 40px rgba(0, 0, 0, 0.05);
-
   --radius-sm: 4px;
   --radius: 6px;
   --radius-lg: 12px;

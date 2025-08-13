@@ -22,7 +22,9 @@ const { navigation_button, settings } = config;
 const { pathname } = Astro.url;
 ---
 
-<header class={`header z-50 ${settings.sticky_header && "fixed top-0"}`}>
+<header
+  class={`w-full z-50 absolute bg-background/70 ${settings.sticky_header && "fixed top-0 bg-background/70"}`}
+>
   <nav class="navbar container">
     <!-- logo -->
     <div class="order-0" data-aos="zoom-in-sm">
@@ -47,7 +49,10 @@ const { pathname } = Astro.url;
       </svg>
     </label>
     <!-- /navbar toggler -->
-    <ul id="nav-menu" class="navbar-nav max-lg:shadow-lg">
+    <ul
+      id="nav-menu"
+      class="navbar-nav max-lg:shadow-lg bg-background lg:bg-transparent"
+    >
       {
         main.map((menu, index) => (
           <div data-aos="fade-up-sm" data-aos-delay={50 + index * 50}>
@@ -57,7 +62,7 @@ const { pathname } = Astro.url;
               <li class="nav-item">
                 <a
                   href={menu.url}
-                  class={`nav-link block ${(pathname === `${menu.url}/` || pathname === menu.url) && "active"}`}
+                  class={`nav-link block ${(pathname === `${menu.url}/` || pathname === menu.url) && "bg-secondary font-bold lg:rounded-2xl px-6"}`}
                 >
                   {menu.name}
                 </a>

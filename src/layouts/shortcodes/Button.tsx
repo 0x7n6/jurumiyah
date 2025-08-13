@@ -18,7 +18,7 @@ const Button = ({
       rel={`noopener noreferrer ${
         rel ? (rel === "follow" ? "" : rel) : "nofollow"
       }`}
-      className={`btn ${
+      className={`bg-linear-to-br from-secondary to-tertiary btn ${
         style === "outline" ? "btn-outline-primary" : "btn-primary"
       }`}
     >

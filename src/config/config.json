@@ -4,15 +4,15 @@
     "base_url": "http://localhost:4321",
     "base_path": "/",
     "trailing_slash": false,
-    "favicon": "/images/favicon.ico",
-    "logo": "/images/7n8.svg",
-    "logo_width": "80",
-    "logo_height": "80",
+    "favicon": "/images/7n8.png",
+    "logo": "/images/logozfull.png",
+    "logo_width": "250",
+    "logo_height": "128",
     "logo_text": "Jurumiyah - ID"
   },
 
   "settings": {
-    "sticky_header": false,
+    "sticky_header": true,
     "default_theme": "dark",
     "pagination": 2,
     "summary_length": 100,

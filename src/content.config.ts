@@ -10,7 +10,8 @@ const homepageCollection = defineCollection({
     meta_title: z.string(),
     hero: z.object({
       title: z.string(),
-      content: z.string(),
+      image: z.string(),
+      subtitle: z.string(),
       form: z.object({
         placeholder: z.string(),
         label: z.string(),
@@ -21,74 +22,21 @@ const homepageCollection = defineCollection({
         logos: z.array(z.string()),
       }),
     }),
-    feature: z.object({
-      title: z.string(),
-      content: z.string(),
-      image: z.string(),
-      features: z.array(z.string()),
-      button: z.object({
-        enable: z.boolean(),
-        label: z.string(),
-        link: z.string(),
-      }),
-    }),
-    demo: z.object({
+    whatwedo: z.object({
       title: z.string(),
       image: z.string(),
       features: z.array(z.string()),
-      button: z.object({
-        enable: z.boolean(),
-        label: z.string(),
-        link: z.string(),
-      }),
     }),
-    compliance: z.object({
+    collaborate: z.object({
+      header: z.string(),
       title: z.string(),
-      content: z.string(),
-      app: z.array(z.string()),
-    }),
-    offer: z.object({
-      title: z.string(),
-      offers: z.array(
-        z.object({
-          icon: z.string(),
-          details: z.string(),
-        }),
-      ),
-    }),
-    team: z.object({
-      title: z.string(),
-      members: z.array(
-        z.object({
-          name: z.string(),
-          image: z.string(),
-          designation: z.string(),
-          details: z.string(),
-          percentage: z.string(),
-          motto: z.string(),
-        }),
-      ),
-    }),
-    demand: z.object({
-      title: z.string(),
+      image: z.string(),
       content: z.string(),
       button: z.object({
         enable: z.boolean(),
         label: z.string(),
         link: z.string(),
       }),
-      card: z.array(
-        z.object({
-          score: z.string(),
-          title: z.string().optional(),
-          content: z.string(),
-          image: z.string(),
-        }),
-      ),
-    }),
-    news: z.object({
-      title: z.string(),
-      content: z.string(),
     }),
   }),
 });
