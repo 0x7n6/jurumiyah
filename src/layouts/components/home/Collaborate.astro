@@ -11,7 +11,8 @@ const { collaborate } = Astro.props;
 ---
 
 <section
-  class=`bg-[url('${collaborate.image}')] bg-cover bg-center bg-no-repeat`
+  style=`--img-url: url('${collaborate.image}')`
+  class=`bg-[image:var(--img-url)] bg-cover bg-center bg-no-repeat`
 >
   <div class="py-40 bg-black/85 h-full flex flex-col">
     <div class="text-center flex flex-col gap-12">
