@@ -7,7 +7,7 @@
     "favicon": "/images/7n8.png",
     "logo": "/images/logozfull.png",
     "logo_width": "250",
-    "logo_height": "128",
+    "logo_height": "85",
     "logo_text": "Jurumiyah - ID"
   },
 
@@ -21,7 +21,9 @@
 
   "params": {
     "contact_form_action": "#",
-    "copyright": "Copyright © 2024 0x7n8. All Rights Reserved"
+    "copyright": "Copyright © 2025 0x7n8. All Rights Reserved",
+    "rss_url": "#",
+    "sitemap": "#"
   },
 
   "subscribe": {
