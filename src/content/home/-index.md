@@ -32,4 +32,29 @@ collaborate:
     enable: true
     label: "Hubungi Kami"
     link: "/contact"
+
+fromjurumiyah:
+  title: "From Jurumiyah"
+  subtitle: "Discover curated insights from the Jurumiyah, including original matn, selected qawaid, and explanations from classic commentaries"
+matn:
+  title: "Matn"
+  image: "/images/from-jurumiyah-1.jpg"
+  subtitle: "Discover curated insights from the Jurumiyah, including original matn, selected qawaid, and explanations from classic commentaries"
+  button:
+    label: "Read More..."
+    link: "#"
+qawaid:
+  title: "Qawaid"
+  image: "/images/from-jurumiyah-2.jpg"
+  subtitle: "Setiap kalimat matn disertai kaidah dasar nahwu yang relevan. Dibagi menjadi sub-kategori seperti isim, fi'il, jumlah, dll."
+  button:
+    label: "Read More..."
+    link: "#"
+connection:
+  title: "Connection"
+  image: "/images/from-jurumiyah-3.jpg"
+  subtitle: "Uraian ringkas dan akses link ke kaidah sesuai dengan kata kunci pencarian yang di cari."
+  button:
+    label: "Read More..."
+    link: "#"
 ---

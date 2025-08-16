@@ -1,14 +1,45 @@
 ---
-const sectionTitle = "Qawaid";
-const sectionDescription = "Qawaid Description";
+import type { CollectionEntry } from "astro:content";
+import ImageMod from "@/components/ImageMod.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+import Button from "@/shortcodes/Button";
+
+type Props = {
+    qawaid: CollectionEntry<"homepage">["data"]["qawaid"];
+};
+
+const { qawaid } = Astro.props;
 ---
 
-<section class="py-16 bg-gray-50">
-  <div class="container mx-auto">
-    <h3 class="text-2xl font-bold mb-4 text-text-dark">Qawaid</h3>
-    <p class="text-text-dark">
-      Setiap kalimat matn disertai kaidah dasar nahwu yang relevan. Dibagi
-      menjadi sub-kategori seperti isim, fi'il, jumlah, dll.
-    </p>
-  </div>
+<section
+    class="py-16 flex flex-col lg:justify-between justify-center items-center lg:flex-row gap-x-24 gap-y-10 container mx-auto lg:px-0"
+>
+    <div class="sm:block lg:hidden lg:max-w-3xl">
+        <ImageMod
+            src={qawaid?.image}
+            alt="qawaid"
+            width={0}
+            height={0}
+            class="w-full rounded-4xl"
+        />
+    </div>
+    <div>
+        <h3
+            class="text-4xl text-secondary lg:text-left text-center font-bold mb-4"
+            set:html={markdownify(qawaid.title)}
+        />
+        <p class="mb-8 text-justify" set:html={markdownify(qawaid.subtitle)} />
+        <div class="flex flex-col items-center lg:items-start">
+            <Button label={qawaid.button.label} link={qawaid.button.link} />
+        </div>
+    </div>
+    <div class="hidden lg:block lg:max-w-3xl">
+        <ImageMod
+            src={qawaid?.image}
+            alt="qawaid"
+            width={0}
+            height={0}
+            class="w-full rounded-4xl"
+        />
+    </div>
 </section>
