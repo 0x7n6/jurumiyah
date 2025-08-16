@@ -28,8 +28,8 @@ const { title, description } = post.data;
 const { Content } = await render(post);
 ---
 
-<Base title={title} description={description}>
-  <section class="section pt-7">
+<Base title=`Jurumiyah - ${title}` description={description}>
+  <section class="section pt-50">
     <div class="container">
       <h2 set:html={markdownify(title)} class="text-center text-balance mb-20" data-aos="fade-up-sm" />
 

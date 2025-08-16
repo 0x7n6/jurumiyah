@@ -32,7 +32,7 @@ const call_to_action = (await getEntry('ctaSection', 'call-to-action')) as Colle
 
 <Base title={title} description={description}>
   <section class="section">
-    <div class="container">
+    <div class="container mt-5">
       <div class="mx-auto text-center">
         {/* Kode di bawah ini sekarang aman dari error 'undefined' */}
         <h1 class="pb-4" data-aos="fade-up-sm" set:html={markdownify(hero.title)} />

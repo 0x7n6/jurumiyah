@@ -13,10 +13,10 @@ const { title, description, index } = blog.data;
   <div class="bg-gradient hover:scale-105 transition-all duration-300 rounded-3xl overflow-hidden">
     <div class="pt-3 px-4 pb-8">
       {/* GANTI LINK DI BAWAH INI */}
-      <a href={`/qawaid/${blog.data.slug}`} class="pb-6 h6" set:html={markdownify(title)} />
+      <a href={`/qawaid/${blog.data.slug}`} class="pb-6 text-3xl text-center block" set:html={markdownify(title)} />
 
       <p class="mb-6">
-        {plainify(blog?.body?.slice(0, Number(summary_length)))}
+        {blog.data.description}
       </p>
 
       {/* GANTI LINK DI BAWAH INI JUGA */}
