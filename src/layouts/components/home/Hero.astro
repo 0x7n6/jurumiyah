@@ -1,22 +1,24 @@
 ---
-import config from '@/config/config.json';
-import { markdownify } from '@/lib/utils/textConverter';
-import type { CollectionEntry } from 'astro:content';
-import SearchBar from '../SearchBar';
+import { markdownify } from "@/lib/utils/textConverter";
+import type { CollectionEntry } from "astro:content";
+import SearchBar from "@/components/SearchBar";
 
 type Props = {
-  hero: CollectionEntry<'homepage'>['data']['hero'];
+  hero: CollectionEntry<"homepage">["data"]["hero"];
 };
 
 const { hero } = Astro.props;
 const subtitle = hero.subtitle;
 
-const highlightSubs = subtitle.split(' ').slice(0, 2).join(' ');
-const subs = subtitle.split(' ').slice(2).join(' ');
+const highlightSubs = subtitle.split(" ").slice(0, 2).join(" ");
+const subs = subtitle.split(" ").slice(2).join(" ");
 const image = hero.image;
 ---
 
-<section style=`--hero-image: url('${image}');` class="bg-[image:var(--hero-image)] bg-cover bg-center">
+<section
+  style=`--hero-image: url('${image}');`
+  class="bg-[image:var(--hero-image)] bg-cover bg-center"
+>
   <div class="py-56 bg-black/70 h-full">
     <div class="container mx-auto text-center px-4 py-16">
       <h1
@@ -24,7 +26,9 @@ const image = hero.image;
         class="text-5xl md:text-7xl font-bold text-text-light mb-6 leading-28 font-secondary"
       />
       <p class="text-lg md:text-xl text-text-light mb-8">
-        <span class="text-secondary font-bold">{markdownify(highlightSubs)}</span>
+        <span class="text-secondary font-bold"
+          >{markdownify(highlightSubs)}</span
+        >
         {markdownify(subs)}
       </p>
 
