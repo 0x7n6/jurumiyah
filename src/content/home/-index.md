@@ -1,7 +1,7 @@
 ---
 title: "Jurumiyah - ID"
 description: "Temukan hubungan antar konsep dengan referensi silang."
-meta_title: "من عرف حدّ الكلام، أدرك سرّ البیان"
+meta_title: "Jurumiyah - ID"
 
 hero:
   title: "من عرف حدّ الكلام، أدرك سرّ البیان"

@@ -9,16 +9,17 @@ import type { CollectionEntry } from "astro:content";
 import { getEntry } from "astro:content";
 
 const home = (await getEntry(
-  "homepage",
-  "-index",
+    "homepage",
+    "-index",
 )) as CollectionEntry<"homepage">;
 
-const { hero, whatwedo, collaborate } = home.data;
+const { title, meta_title, description, hero, whatwedo, collaborate } =
+    home.data;
 ---
 
-<Base>
-  <Hero hero={hero} />
-  <WhatWeDo data={whatwedo} />
-  <Collaborate collaborate={collaborate} />
-  <FromJurumiyah />
+<Base title={title} meta_title={meta_title} description={description}>
+    <Hero hero={hero} />
+    <WhatWeDo data={whatwedo} />
+    <Collaborate collaborate={collaborate} />
+    <FromJurumiyah />
 </Base>
