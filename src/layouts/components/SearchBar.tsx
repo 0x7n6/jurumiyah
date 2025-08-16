@@ -123,7 +123,6 @@ function SearchBar() {
   }, [debouncedSearchTerm]);
 
   return (
-    // FIX 1: Parent container now controls centering and relative positioning
     <div className="relative md:mx-24 lg:mx-48 xl:mx-80 mx-16">
       {/* Search Input Label */}
       <label className="relative block">
@@ -141,11 +140,11 @@ function SearchBar() {
           placeholder="Search..."
           onChange={(e) => setInputValue(e.target.value)}
           value={inputValue}
-          className="w-full bg-primary/70 pl-14 pr-4 py-2 border-none rounded-4xl text-text-light text-2xl focus:outline-none focus:ring-blue-300 focus:ring-2 transition"
+          className="w-full bg-primary/70 pl-14 pr-4 py-4 border-none rounded-4xl text-text-light text-2xl focus:outline-none focus:ring-secondary focus:ring-2 transition"
         />
         {inputValue && (
           <span
-            className="absolute inset-y-0 md:right-5 right-4 flex items-center cursor-pointer hover:opacity-80 transition-all"
+            className="absolute inset-y-0 md:right-5 right-4 top-1 flex items-center cursor-pointer hover:opacity-80 transition-all"
             onClick={removeValue}
           >
             <svg
@@ -164,11 +163,10 @@ function SearchBar() {
         )}
       </label>
 
-      {/* FIX 2: Results container is now inside the main container */}
       {/* It's positioned absolutely relative to the parent and takes its full width */}
-      <div className="absolute w-full mt-2 text-secondary z-10">
+      <div className="absolute w-full mt-4 text-secondary z-10">
         {isLoading && (
-          <div className="bg-white/90 rounded-lg p-4 text-center text-primary">
+          <div className="bg-background/90 rounded-lg p-4 text-center text-primary">
             Loading...
           </div>
         )}
@@ -181,24 +179,30 @@ function SearchBar() {
           </div>
         )}
         {searchResult && searchResult.hits.length > 0 && (
-          <div className="bg-white/90 backdrop-blur-sm rounded-lg shadow-lg overflow-hidden">
-            <ul className="bg-white">
+          <div className="bg-background/90 backdrop-blur-sm rounded-lg shadow-lg overflow-hidden">
+            <ul className="bg-background">
               {searchResult.hits.map((hit) => (
                 <li key={hit.slug}>
                   <a
                     href={`/qawaid/${hit.slug}`}
                     className="block p-3 hover:bg-secondary/75 transition-colors"
                   >
-                    <strong className="text-primary">{hit.title}</strong>
-                    <p className="text-sm text-gray-600">{hit.description}</p>
+                    <strong className="text-text-light">{hit.title}</strong>
+                    <p className="text-sm text-text-light">{hit.description}</p>
                   </a>
                 </li>
               ))}
-              <p className="text-sm text-gray-500 text-center p-2 bg-gray-50">
+              <p className="text-sm text-secondary font-extrabold text-center p-4 bg-background">
                 Found {searchResult.estimatedTotalHits} results in{" "}
                 {searchResult.processingTimeMs}ms
               </p>
             </ul>
+          </div>
+        )}
+        {/* If there is no data, show this section */}
+        {searchResult && searchResult.hits.length === 0 && (
+          <div className="bg-background/90 backdrop-blur-sm rounded-lg shadow-lg overflow-hidden">
+            <p className="p-4 text-text-light">No results found</p>
           </div>
         )}
       </div>
