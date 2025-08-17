@@ -11,7 +11,8 @@
     "check": "astro check",
     "preview": "astro preview",
     "format": "prettier -w ./src",
-    "preinstall": "npx only-allow pnpm"
+    "preinstall": "npx only-allow pnpm",
+    "tunnel": "npx untun@latest tunnel http://localhost:4321"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
