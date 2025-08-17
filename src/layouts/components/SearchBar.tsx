@@ -187,7 +187,9 @@ function SearchBar() {
                     href={`/qawaid/${hit.slug}`}
                     className="block p-3 hover:bg-secondary/75 transition-colors"
                   >
-                    <strong className="text-text-light">{hit.title}</strong>
+                    <strong className="text-text-light font-secondary">
+                      {hit.title}
+                    </strong>
                     <p className="text-sm text-text-light">{hit.description}</p>
                   </a>
                 </li>
