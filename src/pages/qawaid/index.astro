@@ -50,7 +50,7 @@ const blogs = allQawaidPosts.filter((blog) => blog.data.slug !== "-index");
     <div class="container">
       <div class="row justify-center">
         <div class="col-12 lg:col-10">
-          <div class="row justify-center g-4">
+          <div class="row justify-center items-center g-4">
             {blogs.map((blog, i) => <BlogCard blog={blog} index={i} />)}
           </div>
         </div>
