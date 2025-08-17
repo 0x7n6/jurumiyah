@@ -98,8 +98,8 @@ function SearchBar() {
         limit: 5,
       };
 
-      const API_URL = "http://103.195.19.133:7700/indexes/jurumiyah/search";
-      const MEILI_TOKEN = "DEV_PTM_JURUMIYAH_UNIDA";
+      const API_URL = "https://ml.7n8.uk/indexes/jurumiyah/search";
+      const MEILI_TOKEN = "14abe47c1a21f54ffcf013b0fce1e8da";
 
       searchPost<SearchValueDataType, SearchResponseDataType>(
         API_URL,
