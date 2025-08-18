@@ -1,8 +1,8 @@
 {
   "name": "jurumiyah-id",
   "version": "0.1.0",
-  "description": "A modern theme for IT & Software solutions",
-  "author": "themfisher",
+  "description": "Jurumiyah Website",
+  "author": "0x7n8",
   "license": "UNLICENSED",
   "packageManager": "pnpm@9.14.4",
   "scripts": {

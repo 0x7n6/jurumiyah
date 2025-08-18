@@ -26,11 +26,6 @@
     "sitemap": "#"
   },
 
-  "subscribe": {
-    "subscribe_form_action": "#",
-    "text": "Subscribe for updates and insight."
-  },
-
   "demo": {
     "enable": true,
     "form_action": "#",
