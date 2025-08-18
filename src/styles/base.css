@@ -61,15 +61,24 @@ code {
 blockquote > p {
   @apply my-0!;
 }
+
 :lang(ar) {
-  font-family: 'Amiri', serif;
+  font-family: "Amiri", serif;
   direction: rtl;
 }
+
 :lang(en) {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
   direction: ltr;
 }
-:lang(ar) {
-  font-family: 'Amiri', serif;
-  direction: rtl;
+
+@layer components {
+  .ln-medium :lang(en) {
+    line-height: 3 !important;
+  }
+
+  .font-secondary :lang(en) {
+    font-family: var(--font-secondary) !important;
+    direction: rtr;
+  }
 }
