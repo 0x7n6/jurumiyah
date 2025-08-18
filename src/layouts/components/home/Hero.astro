@@ -1,8 +1,7 @@
 ---
-import config from '@/config/config.json';
 import { markdownify } from '@/lib/utils/textConverter';
 import type { CollectionEntry } from 'astro:content';
-import SearchBar from '../SearchBar';
+import SearchBar from '@/components/SearchBar';
 
 type Props = {
   hero: CollectionEntry<'homepage'>['data']['hero'];
@@ -17,7 +16,7 @@ const image = hero.image;
 ---
 
 <section style=`--hero-image: url('${image}');` class="bg-[image:var(--hero-image)] bg-cover bg-center">
-  <div class="py-56 bg-black/70 h-dvh">
+  <div class="py-56 bg-black/70 h-full">
     <div class="container mx-auto text-center px-4 py-16">
       <h1
         set:html={markdownify(hero.title)}

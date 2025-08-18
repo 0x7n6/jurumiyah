@@ -49,7 +49,7 @@ qawaid:
   subtitle: "Setiap kalimat matn disertai kaidah dasar nahwu yang relevan. Dibagi menjadi sub-kategori seperti isim, fi'il, jumlah, dll."
   button:
     label: "Read More..."
-    link: "#"
+    link: "/qawaid"
 connection:
   title: "Connection"
   image: "/images/from-jurumiyah-3.jpg"

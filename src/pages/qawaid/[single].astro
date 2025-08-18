@@ -1,15 +1,12 @@
 ---
-import BlogCard from '@/components/BlogCardQawaid.astro';
-import ImageMod from '@/components/ImageMod.astro';
-import Base from '@/layouts/Base.astro';
-import { getSinglePage } from '@/lib/contentParser.astro';
-import { markdownify } from '@/lib/utils/textConverter';
-import CallToAction from '@/partials/CallToAction.astro';
-import type { CollectionEntry } from 'astro:content';
-import { getEntry, render, type CollectionKey } from 'astro:content';
+import BlogCard from "@/components/BlogCardQawaid.astro";
+import Base from "@/layouts/Base.astro";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+import { render, type CollectionKey } from "astro:content";
 
 export async function getStaticPaths() {
-  const allposts = await getSinglePage('qawaid');
+  const allposts = await getSinglePage("qawaid");
   const paths = allposts.map((post) => ({
     params: {
       single: post.data.slug,
@@ -19,11 +16,10 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const allposts = await getSinglePage('qawaid' as CollectionKey);
-const call_to_action = (await getEntry('ctaSection', 'call-to-action')) as CollectionEntry<'ctaSection'>;
+const allposts = await getSinglePage("qawaid" as CollectionKey);
 
 // declare any time for post
-const { post } = Astro.props as { post: any };
+const { post } = Astro.props;
 const { title, description } = post.data;
 const { Content } = await render(post);
 ---
@@ -31,9 +27,15 @@ const { Content } = await render(post);
 <Base title=`Jurumiyah - ${title}` description={description}>
   <section class="section pt-50">
     <div class="container">
-      <h2 set:html={markdownify(title)} class="text-center text-balance mb-20" data-aos="fade-up-sm" />
+      <h2
+        set:html={markdownify(title)}
+        class="font-secondary font-bold text-center text-balance mb-20"
+        data-aos="fade-up-sm"
+      />
 
-      <article class="max-w-6xl mx-auto rounded-2xl md:rounded-[32px] p-5 md:px-[34px] md:py-[24px] bg-gradient">
+      <article
+        class="max-w-6xl mx-auto rounded-2xl md:rounded-[32px] p-5 md:px-[34px] md:py-[24px] bg-gradient"
+      >
         <div class="content" data-aos="fade-up-sm">
           <Content />
         </div>
@@ -43,12 +45,16 @@ const { Content } = await render(post);
 
   <section class="section pt-0">
     <div class="container">
-      <h5 class="mb-11 text-center" data-aos="fade-up-sm">Read more articles</h5>
+      <h4 class="mb-11 text-center font-bold" data-aos="fade-up-sm">
+        Read more articles
+      </h4>
       <div class="row justify-center g-5">
-        {allposts.slice(0, 2).map((blog, i) => <BlogCard blog={blog} index={i} />)}
+        {
+          allposts
+            .slice(0, 2)
+            .map((blog, i) => <BlogCard blog={blog} index={i} />)
+        }
       </div>
     </div>
   </section>
-
-  <CallToAction call_to_action={call_to_action.data} />
 </Base>
