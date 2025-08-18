@@ -322,6 +322,24 @@ const pagesCollection = defineCollection({
   }),
 });
 
+const matnCollection = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/matn" }),
+  schema: z.object({
+    title: z.string(),
+    meta_title: z.string().optional(),
+    description: z.string().optional(),
+    image: z.string().optional(),
+    draft: z.boolean().optional(),
+    hero: z
+      .object({
+        title: z.string(),
+        update: z.string().optional(),
+        content: z.string().optional(),
+      })
+      .optional(),
+  }),
+});
+
 // Section
 const ctaSectionCollection = defineCollection({
   loader: glob({
@@ -366,6 +384,7 @@ export const collections = {
   career: careerCollection,
   demo: demoCollection,
   pages: pagesCollection,
+  matns: matnCollection,
 
   // sections
   ctaSection: ctaSectionCollection,
