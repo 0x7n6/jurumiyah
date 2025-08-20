@@ -1,0 +1,70 @@
+---
+import { Icon } from "astro-icon/components";
+
+// Each team member attributes
+interface TeamMember {
+  image: string;
+  name: string;
+  quotes: string;
+  social_media: {
+    github: string;
+    linkedin: string;
+    instagram: string;
+    blog: string;
+  };
+}
+
+type Props = {
+  team_member: TeamMember;
+  index: number;
+};
+
+const { team_member, index } = Astro.props;
+---
+
+<div data-aos="fade-up-sm" data-aos-delay={250 + index * 100}>
+  <div
+    class="max-w-md bg-gradient hover:scale-110 transition-all duration-300 rounded-xl overflow-hidden"
+  >
+    <div class="p-8 flex flex-col items-center gap-5">
+      <div
+        style=`--member-image: url(${team_member.image})`
+        class="bg-[image:var(--member-image)] bg-cover bg-center rounded-full p-20"
+      >
+      </div>
+      <div>
+        <h5 class="text-center font-bold" set:html={team_member.name} />
+        <p
+          class="mt-2 italic text-center text-accent font-semibold"
+          set:html={team_member.quotes}
+        />
+      </div>
+      <div class="flex flex-row gap-6">
+        <a href=`${team_member.social_media.github}`
+          ><Icon
+            name="github"
+            class="transition duration-300 w-11 hover:text-accent h-auto"
+          /></a
+        >
+        <a href=`${team_member.social_media.instagram}`
+          ><Icon
+            name="instagram"
+            class="transition duration-300 w-11 hover:text-accent h-auto"
+          /></a
+        >
+        <a href=`${team_member.social_media.linkedin}`
+          ><Icon
+            name="linkedin"
+            class="transition duration-300 w-11 hover:text-accent h-auto"
+          /></a
+        >
+        <a href=`${team_member.social_media.blog}`
+          ><Icon
+            name="website"
+            class="transition duration-300 w-11 hover:text-accent h-auto"
+          /></a
+        >
+      </div>
+    </div>
+  </div>
+</div>
