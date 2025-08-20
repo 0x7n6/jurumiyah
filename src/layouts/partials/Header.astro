@@ -1,9 +1,8 @@
 ---
-import Logo from '@/components/Logo.astro';
-import config from '@/config/config.json';
-import menu from '@/config/menu.json';
-import Button from '@/shortcodes/Button';
-import NavDropDown from './NavDropDown';
+import Logo from "@/components/Logo.astro";
+import config from "@/config/config.json";
+import menu from "@/config/menu.json";
+import NavDropDown from "./NavDropDown";
 
 export interface ChildNavigationLink {
   name: string;
@@ -18,11 +17,13 @@ export interface NavigationLink {
 }
 
 const { main }: { main: NavigationLink[] } = menu;
-const { navigation_button, settings } = config;
+const { settings } = config;
 const { pathname } = Astro.url;
 ---
 
-<header class={`w-full z-50 absolute bg-background/70 ${settings.sticky_header && 'fixed top-0 bg-background/70'}`}>
+<header
+  class={`w-full z-50 absolute bg-background/70 ${settings.sticky_header && "fixed top-0 bg-background/70"}`}
+>
   <nav class="navbar container">
     <!-- logo -->
     <div class="order-0 py-7" data-aos="zoom-in-sm">
@@ -41,12 +42,16 @@ const { pathname } = Astro.url;
       </svg>
       <svg id="hide-button" class="h-6 fill-current hidden" viewBox="0 0 20 20">
         <title>Menu Close</title>
-        <polygon points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2" transform="rotate(45 10 10)"
-        ></polygon>
+        <polygon
+          points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2"
+          transform="rotate(45 10 10)"></polygon>
       </svg>
     </label>
     <!-- /navbar toggler -->
-    <ul id="nav-menu" class="navbar-nav max-lg:shadow-lg bg-background lg:bg-transparent">
+    <ul
+      id="nav-menu"
+      class="navbar-nav max-lg:shadow-lg bg-background lg:bg-transparent"
+    >
       {
         main.map((menu, index) => (
           <div data-aos="fade-up-sm" data-aos-delay={50 + index * 50}>
@@ -56,7 +61,7 @@ const { pathname } = Astro.url;
               <li class="nav-item">
                 <a
                   href={menu.url}
-                  class={`nav-link block ${(pathname === `${menu.url}/` || pathname === menu.url) && 'bg-secondary font-bold lg:rounded-2xl px-6'}`}
+                  class={`nav-link block ${(pathname === `${menu.url}/` || pathname === menu.url) && "bg-secondary font-bold lg:rounded-2xl px-6"}`}
                 >
                   {menu.name}
                 </a>
@@ -65,28 +70,12 @@ const { pathname } = Astro.url;
           </div>
         ))
       }
-      {
-        navigation_button.enable && (
-          <li class="mt-4 inline-block lg:hidden" data-aos="fade-up-sm" data-aos-delay={50 + main.length * 50}>
-            <a href={navigation_button.link} class="btn-md btn-primary">
-              <span>{navigation_button.label}</span>
-            </a>
-          </li>
-        )
-      }
     </ul>
     <div
       class="order-1 ml-auto flex items-center md:order-2 lg:ml-0"
       data-aos="fade-up-sm"
       data-aos-delay={50 + main.length * 50}
     >
-      {
-        navigation_button.enable && (
-          <div class="hidden lg:inline-block">
-            <Button link={navigation_button.link} label={navigation_button.label} />
-          </div>
-        )
-      }
     </div>
   </nav>
 </header>
