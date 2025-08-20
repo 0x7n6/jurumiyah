@@ -72,6 +72,30 @@ const homepageCollection = defineCollection({
     }),
 });
 
+const aboutCollection = defineCollection({
+    loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/about" }),
+    schema: z.object({
+        title: z.string(),
+        meta_title: z.string().optional(),
+        description: z.string().optional(),
+        body: z.object({
+            title: z.string(),
+            motto: z.string(),
+            teams: z.array(z.object({
+                name: z.string(),
+                image: z.string(),
+                quotes: z.string(),
+                social_media: z.object({
+                    github: z.string(),
+                    linkedin: z.string(),
+                    instagram: z.string(),
+                    blog: z.string(),
+                }),
+            })),
+        }),
+    }),
+});
+
 const qawaidCollection = defineCollection({
     loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/qawaid" }),
     schema: z.object({
@@ -111,4 +135,5 @@ export const collections = {
     homepage: homepageCollection,
     qawaid: qawaidCollection,
     matns: matnCollection,
+    about: aboutCollection,
 };
