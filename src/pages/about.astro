@@ -1,0 +1,53 @@
+---
+import Base from "@/layouts/Base.astro";
+import type { CollectionEntry } from "astro:content";
+import { getEntry } from "astro:content";
+import { markdownify } from "@/lib/utils/textConverter";
+import CharCard from "@/components/CharCard.astro";
+
+const about = (await getEntry("about", "-index")) as CollectionEntry<"about">;
+
+const { title, meta_title, description, body } = about.data;
+---
+
+<Base title={title} meta_title={meta_title} description={description}>
+  <section class="bg-[url('/images/base_bg_min.jpg')] bg-cover bg-no-repeat">
+    <div
+      class="py-56 bg-black/85 flex flex-col items-center justify-center gap-y-32"
+    >
+      <div class="max-w-6xl mx-auto">
+        <h2
+          class="font-bold mb-6 text-center"
+          data-aos="fade-up-sm"
+          set:html={markdownify(body.title)}
+        />
+        <hr
+          class="max-w-48 mx-auto w-full py-6"
+          data-aos="fade-up-sm"
+          data-aos-delay="200"
+        />
+        <p
+          class="italic font-bold text-accent text-center"
+          data-aos="fade-up-sm"
+          set:html={markdownify(body.motto)}
+        />
+      </div>
+      <div class="col-14 sm:col-10 flex flex-col items-center justify-center">
+        <h2
+          class="font-bold text-center"
+          data-aos="fade-up-sm"
+          data-aos-delay="300"
+        >
+          Meet our team
+        </h2>
+        <div class="flex flex-col md:flex-row justify-center mt-16 gap-10">
+          {
+            body.teams.map((team_member, index: number) => (
+              <CharCard team_member={team_member} index={index} />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
