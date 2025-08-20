@@ -12,11 +12,7 @@
   },
 
   "settings": {
-    "sticky_header": true,
-    "default_theme": "dark",
-    "pagination": 2,
-    "summary_length": 100,
-    "blog_folder": "news"
+    "sticky_header": true
   },
 
   "params": {
@@ -24,18 +20,6 @@
     "copyright": "Copyright © 2025 0x7n8. All Rights Reserved",
     "rss_url": "#",
     "sitemap": "#"
-  },
-
-  "demo": {
-    "enable": true,
-    "form_action": "#",
-    "charge": "No credit card required 14-days free trial"
-  },
-
-  "navigation_button": {
-    "enable": false,
-    "label": "Get This Template",
-    "link": "https://themefisher.com/products/safeshield-astro"
   },
 
   "metadata": {
