@@ -123,7 +123,11 @@ function SearchBar() {
   }, [debouncedSearchTerm]);
 
   return (
-    <div className="relative md:mx-24 lg:mx-48 xl:mx-80 mx-16">
+    <div
+      className="relative md:mx-24 lg:mx-48 xl:mx-80 mx-16"
+      data-aos="fade-up-sm"
+      data-aos-delay="300"
+    >
       {/* Search Input Label */}
       <label className="relative block">
         <span className="absolute inset-y-0 md:left-5 left-4 flex items-center">
