@@ -5,32 +5,34 @@ import { markdownify } from "@/lib/utils/textConverter";
 import Button from "@/shortcodes/Button";
 
 type Props = {
-    matn: CollectionEntry<"homepage">["data"]["matn"];
+  matn: CollectionEntry<"homepage">["data"]["matn"];
 };
 
 const { matn } = Astro.props;
 ---
 
 <section
-    class="py-16 flex flex-col lg:justify-between justify-center items-center lg:flex-row gap-x-24 gap-y-10 container mx-auto lg:px-0"
+  class="py-16 flex flex-col lg:justify-between justify-center items-center lg:flex-row gap-x-24 gap-y-10 container mx-auto lg:px-0"
+  data-aos="fade-left-sm"
+  data-aos-delay={1500 + 200}
 >
-    <div class="lg:max-w-3xl">
-        <ImageMod
-            src={matn?.image}
-            alt="matn"
-            width={0}
-            height={0}
-            class="w-full rounded-4xl"
-        />
+  <div class="lg:max-w-3xl">
+    <ImageMod
+      src={matn?.image}
+      alt="matn"
+      width={0}
+      height={0}
+      class="w-full rounded-4xl"
+    />
+  </div>
+  <div>
+    <h3
+      class="text-4xl text-secondary lg:text-left text-center font-bold mb-4"
+      set:html={markdownify(matn.title)}
+    />
+    <p class="mb-8 text-justify" set:html={markdownify(matn.subtitle)} />
+    <div class="flex flex-col items-center lg:items-start">
+      <Button label={matn.button.label} link={matn.button.link} />
     </div>
-    <div>
-        <h3
-            class="text-4xl text-secondary lg:text-left text-center font-bold mb-4"
-            set:html={markdownify(matn.title)}
-        />
-        <p class="mb-8 text-justify" set:html={markdownify(matn.subtitle)} />
-        <div class="flex flex-col items-center lg:items-start">
-            <Button label={matn.button.label} link={matn.button.link} />
-        </div>
-    </div>
+  </div>
 </section>
