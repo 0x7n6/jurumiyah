@@ -14,7 +14,7 @@ body:
         linkedin: "https://www.linkedin.com/in/yusufazizmustofa/"
         instagram: "#"
         blog: "https://7n8.uk"
-        
+
     - name: "Mustaqim Nawahhudi Ma'arif"
       image: "/images/teams/qeem.jpg"
       quotes: "Programs must be written for people to read, and only incidentally for machines to execute."
@@ -25,7 +25,7 @@ body:
         blog: "https://qeem.site"
     - name: "M. Faridh Maulana"
       image: "/images/teams/farmol.png"
-      quotes: "Just an Ordinary Programmer & Hacker, Still learning."
+      quotes: "It takes 20 years to build a reputation and few minutes of cyber-incident to ruin it."
       social_media:
         github: "https://github.com/mowlandcodes"
         linkedin: "https://www.linkedin.com/in/m-faridh-maulana/"
