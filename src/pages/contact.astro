@@ -1,0 +1,28 @@
+---
+import Base from "@/layouts/Base.astro";
+import type { CollectionEntry } from "astro:content";
+import { getEntry } from "astro:content";
+import ContactForm from "@/components/ContactForm.astro";
+
+const contact = (await getEntry(
+  "contact",
+  "contact",
+)) as CollectionEntry<"contact">;
+
+const { title, meta_title, description } = contact.data;
+---
+
+<Base title={title} meta_title={meta_title} description={description}>
+  <section class="bg-[url('/images/base_bg_min.jpg')] bg-cover bg-no-repeat">
+    <div class="bg-black/85 py-64">
+      <div class="container flex flex-col items-center gap-8">
+        <h2 class="font-bold">Contact Us</h2>
+        <span class="text-xl max-w-xl text-center"
+          >Jika terdapat masalah pada layanan kami, jangan ragu untuk hubungi
+          kami melalui form di bawah ini.</span
+        >
+        <ContactForm email="admin@jurumiyah.id" />
+      </div>
+    </div>
+  </section>
+</Base>

@@ -8,45 +8,48 @@
 @import "./utilities.css";
 
 @layer base {
-  @import "./base.css";
+    @import "./base.css";
 }
 
 @layer components {
-  @import "./components.css";
-  @import "./navigation.css";
-  @import "./buttons.css";
-  @import "./animation.css";
-  @import "./animation.css";
+    @import "./components.css";
+    @import "./navigation.css";
+    @import "./buttons.css";
+    @import "./animation.css";
+    @import "./animation.css";
 }
 
 @theme {
-  --breakpoint-sm: 540px;
-  --color-secondary: #dd3030;
-  --color-primary: #1c1d21;
-  --color-background: #212121;
-  --color-tertiary: #888381;
-  --color-accent: #d7d1b5;
-  --shadow: 0px 4px 40px rgba(0, 0, 0, 0.05);
-  --radius-sm: 4px;
-  --radius: 6px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --font-secondary: "Amiri", serif;
+    --breakpoint-sm: 540px;
+    --color-secondary: #dd3030;
+    --color-primary: #1c1d21;
+    --color-background: #212121;
+    --color-tertiary: #888381;
+    --color-accent: #d7d1b5;
+    --shadow: 0px 4px 40px rgba(0, 0, 0, 0.05);
+    --radius-sm: 4px;
+    --radius: 6px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --font-secondary: "Amiri", serif;
 }
 
 @font-face {
-  font-family: "Amiri";
-  font-style: normal;
-  font-weight: 400;
-  src: url(https://fonts.gstatic.com/s/amiri/v17/J7acnpd8CGxBHpUrhL0k.woff2)
-    format("woff2");
-  unicode-range: U+000-5FF;
+    font-family: "Amiri";
+    font-style: normal;
+    font-weight: 400;
+    src: url(https://fonts.gstatic.com/s/amiri/v17/J7acnpd8CGxBHpUrhL0k.woff2) format("woff2");
+    unicode-range: U+000-5FF;
 }
 
-.table-markdown > thead > tr > th {
-  @apply text-primary;
+.table-markdown>thead>tr>th {
+    @apply text-primary;
 }
 
-.table-markdown > tbody > tr > td {
-  @apply text-white;
+.table-markdown>tbody>tr>td {
+    @apply text-white;
+}
+
+.input-contact {
+    @apply placeholder:text-accent/60 bg-gradient-to-br from-primary/98 to-primary/89 rounded-2xl w-full px-8 py-3 ring-0 focus:ring-accent focus:ring-1 border-accent outline-none focus:outline-none text-accent;
 }
