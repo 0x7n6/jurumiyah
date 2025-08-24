@@ -81,18 +81,29 @@ const aboutCollection = defineCollection({
         body: z.object({
             title: z.string(),
             motto: z.string(),
-            teams: z.array(z.object({
-                name: z.string(),
-                image: z.string(),
-                quotes: z.string(),
-                social_media: z.object({
-                    github: z.string(),
-                    linkedin: z.string(),
-                    instagram: z.string(),
-                    blog: z.string(),
+            teams: z.array(
+                z.object({
+                    name: z.string(),
+                    image: z.string(),
+                    quotes: z.string(),
+                    social_media: z.object({
+                        github: z.string(),
+                        linkedin: z.string(),
+                        instagram: z.string(),
+                        blog: z.string(),
+                    }),
                 }),
-            })),
+            ),
         }),
+    }),
+});
+
+const contactCollection = defineCollection({
+    loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/contact" }),
+    schema: z.object({
+        title: z.string(),
+        meta_title: z.string().optional(),
+        description: z.string().optional(),
     }),
 });
 
@@ -136,4 +147,5 @@ export const collections = {
     qawaid: qawaidCollection,
     matns: matnCollection,
     about: aboutCollection,
+    contact: contactCollection,
 };
