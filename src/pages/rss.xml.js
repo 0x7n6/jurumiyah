@@ -13,7 +13,5 @@ export async function GET(context) {
       description: post.data.description,
       link: `/qawaid/${post.data.slug}`,
     })),
-
-    stylesheet: "/rss/styles.xsl",
   });
 }
