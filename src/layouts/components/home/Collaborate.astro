@@ -17,13 +17,13 @@ const { collaborate } = Astro.props;
   <div class="py-40 bg-black/85 h-full flex flex-col">
     <div class="text-center flex flex-col gap-12">
       <h1
-        class="md:text-6xl text-4xl font-bold lg:px-0 px-4"
+        class="lg:text-5xl text-4xl font-bold lg:px-0 px-4"
         set:html={markdownify(collaborate.header)}
         data-aos="fade-up-sm"
         data-aos-delay={600}
       />
       <div
-        class="flex flex-row items-center justify-center md:gap-44 gap-10"
+        class="flex flex-row items-center justify-center lg:gap-44 gap-8"
         data-aos="fade-up-sm"
         data-aos-delay={800}
       >
@@ -69,7 +69,7 @@ const { collaborate } = Astro.props;
         >
       </div>
       <div
-        class="mt-24 flex md:flex-row flex-col justify-center items-center gap-x-64"
+        class="mt-24 flex lg:flex-row flex-col justify-center items-center gap-x-64 px-0 lg:px-24"
       >
         <div
           class="max-w-2xl text-left lg:px-0 px-10 lg:mb-0 mb-8"

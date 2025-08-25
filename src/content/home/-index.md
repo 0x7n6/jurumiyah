@@ -42,7 +42,7 @@ matn:
   subtitle: "Discover curated insights from the Jurumiyah, including original matn, selected qawaid, and explanations from classic commentaries"
   button:
     label: "Read More..."
-    link: "#"
+    link: "/matn"
 qawaid:
   title: "Qawaid"
   image: "/images/from-jurumiyah-2.jpg"
@@ -56,5 +56,5 @@ connection:
   subtitle: "Uraian ringkas dan akses link ke kaidah sesuai dengan kata kunci pencarian yang di cari."
   button:
     label: "Read More..."
-    link: "#"
+    link: "/qawaid"
 ---

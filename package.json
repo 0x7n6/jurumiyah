@@ -4,7 +4,7 @@
   "description": "Jurumiyah Website",
   "author": "0x7n8",
   "license": "UNLICENSED",
-  "packageManager": "pnpm@9.14.4",
+  "packageManager": "pnpm@10.15.0",
   "scripts": {
     "dev": "astro dev --host",
     "build": "astro build",
