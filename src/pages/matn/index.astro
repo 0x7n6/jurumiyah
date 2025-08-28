@@ -3,41 +3,40 @@ import { getEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import { markdownify } from '@/lib/utils/textConverter';
 import { render } from 'astro:content';
+import SidebarTocbotMatn from '@/components/SidebarTocbotMatn.astro';
 
-// --- PERBEDAAN UTAMA ADA DI SINI ---
+const mainMatnId = 'matn';
 
-// 1. Tentukan ID konten yang ingin dijadikan halaman utama/indeks
-const mainMatnId = 'matn'; // Ganti 'matn' jika ID konten Anda berbeda
-
-// 2. Ambil data untuk satu konten spesifik tersebut
 const matnEntry = await getEntry('matns', mainMatnId);
 
 if (!matnEntry) {
   return Astro.redirect('/404');
 }
 
-// 3. Render konten dan ambil datanya
 const { Content } = await render(matnEntry);
 const { title, meta_title, description, hero, image } = matnEntry.data;
 ---
 
 <Base title={title} meta_title={meta_title} description={description} image={image}>
   <section class="section pt-48">
-    <div class="container">
+    <div>
       <div class="max-w-2xl mx-auto text-center">
         {hero?.title && <h2 class="mb-4 font-bold" data-aos="fade-up-sm" set:html={markdownify(hero?.title)} />}
         {hero?.content && <p class="mb-2" set:html={markdownify(hero.content)} data-aos="fade-up-sm" />}
         {hero?.update && <p class="mb-16" set:html={markdownify(hero.update)} data-aos="fade-up-sm" />}
       </div>
 
-      <div
-        class="max-w-6xl mx-auto rounded-2xl md:rounded-[32px] p-5 md:px-[34px] md:py-[24px] bg-gradient"
-        data-aos="fade-up-sm"
-      >
-        <div class="row justify-center">
-          <div class="col-12">
-            <div class="content" data-aos="fade-up-sm">
-              <Content />
+      <div class="flex flex-row px-4 md:px-0 justify-center gap-2">
+        <SidebarTocbotMatn />
+        <div
+          class="max-w-6xl rounded-2xl md:rounded-[32px] p-5 md:px-[34px] md:py-[24px] bg-gradient"
+          data-aos="fade-up-sm"
+        >
+          <div class="row justify-center">
+            <div class="col-12">
+              <div class="content" data-aos="fade-up-sm">
+                <Content />
+              </div>
             </div>
           </div>
         </div>
