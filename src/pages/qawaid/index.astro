@@ -30,7 +30,7 @@ const blogs = allQawaidPosts.filter((blog) => blog.data.slug !== '-index');
   <section class="lg:pt-44 pt-48 pb-8">
     <div class="container">
       <div class="mx-auto text-center">
-        <h1 class="pb-4" data-aos="fade-up-sm" set:html={markdownify(hero.title)} />
+        <h1 class="pb-4 font-bold" data-aos="fade-up-sm" set:html={markdownify(hero.title)} />
         <p class="pb-8 text-balance" data-aos="fade-up-sm" set:html={markdownify(hero.description)} />
       </div>
     </div>

@@ -8,7 +8,8 @@
     "logo": "/images/logozfull.png",
     "logo_width": "250",
     "logo_height": "85",
-    "logo_text": "Jurumiyah - ID"
+    "logo_text": "Jurumiyah - ID",
+    "logo_single": "/images/7n8.png"
   },
 
   "settings": {
@@ -17,14 +18,14 @@
 
   "params": {
     "contact_form_action": "#",
-    "copyright": "Copyright © 2025 0x7n8. All Rights Reserved",
+    "copyright": "Copyright © 2025 Jurumiyah. All Rights Reserved",
     "rss_url": "/rss.xml",
     "sitemap": "/sitemap-index.xml"
   },
 
   "metadata": {
     "meta_author": "Jurumiyah",
-    "meta_image": "/images/og-image.png",
+    "meta_image": "/images/Logozfull.png",
     "meta_description": "Jurumiyah - ID | Menghubungkan Kaidah untuk Membangun Makna"
   }
 }

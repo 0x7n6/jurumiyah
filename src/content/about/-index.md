@@ -67,13 +67,13 @@ body:
 
   teams:
     - name: "Assoc. Prof. Dr. Abdul Hafidz bin Zaid, Lc., M.A."
-      image: "/images/teams/7n8.png"
+      image: "/images/teams/hafidz_zaid.jpg"
       role: "Ketua Peneliti"
       social_media:
         blog: "https://ekinerja.unida.gontor.ac.id/dosen/view?NIY=040176"
 
     - name: "Agus Yasin, S.Fil.I., M.Pd.I., Ph.D."
-      image: "/images/teams/7n8.png"
+      image: "/images/teams/agus_yasin.jpg"
       role: "Peneliti I"
       social_media:
         blog: "https://ekinerja.unida.gontor.ac.id/dosen/view?NIY=140391"
