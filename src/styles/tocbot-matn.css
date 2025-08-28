@@ -1,0 +1,34 @@
+@media (max-width: 1024px) {
+  .js-toc {
+    display: none;
+  }
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+.toc-list .toc-list {
+  padding-left: 1rem;
+}
+.toc-list-item {
+  padding: 4px 0;
+}
+a.toc-link {
+  text-decoration: none;
+  color: #f3f4f6;
+  display: block;
+  padding: 8px 12px;
+  border-radius: 14px;
+  transition: all 0.2s ease-in-out;
+}
+a.toc-link:hover {
+  background-color: #41434d;
+  color: #d7d1b5;
+}
+a.toc-link.is-active-link {
+  background-color: #dd3030;
+  color: #d7d1b5;
+  font-size: 24px;
+}
