@@ -1,0 +1,34 @@
+---
+import { markdownify } from '@/lib/utils/textConverter';
+import { FaDev } from 'react-icons/fa';
+
+interface Kontribusi {
+  title: string;
+  body: {
+    repo: string;
+    info: string;
+  };
+}
+
+type Props = {
+  kontribusi: Kontribusi;
+};
+
+const { kontribusi } = Astro.props;
+---
+
+<div class="container hover:scale-102 transition-all duration-300">
+  <div
+    class="relative flex flex-col items-center justify-center mt-10 gap-4 bg-primary p-8 rounded-3xl overflow-hidden text-lg"
+    data-aos="fade-up-sm"
+  >
+    <FaDev className="text-accent md:size-40 size-30" />
+
+    <p class="text-center text-accent" data-aos="fade-up-sm" set:html={markdownify(kontribusi.body.info)} />
+    <p
+      class="text-center text-sm hover:text-accent/50"
+      data-aos="fade-up-sm"
+      set:html={markdownify(kontribusi.body.repo)}
+    />
+  </div>
+</div>

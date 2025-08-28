@@ -1,12 +1,12 @@
 ---
-import BlogCard from "@/components/BlogCardQawaid.astro";
-import Base from "@/layouts/Base.astro";
-import { getSinglePage } from "@/lib/contentParser.astro";
-import { markdownify } from "@/lib/utils/textConverter";
-import { render, type CollectionKey } from "astro:content";
+import BlogCard from '@/components/BlogCardQawaid.astro';
+import Base from '@/layouts/Base.astro';
+import { getSinglePage } from '@/lib/contentParser.astro';
+import { markdownify } from '@/lib/utils/textConverter';
+import { render, type CollectionKey } from 'astro:content';
 
 export async function getStaticPaths() {
-  const allposts = await getSinglePage("qawaid");
+  const allposts = await getSinglePage('qawaid');
   const paths = allposts.map((post) => ({
     params: {
       single: post.data.slug,
@@ -16,7 +16,7 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const allposts = await getSinglePage("qawaid" as CollectionKey);
+const allposts = await getSinglePage('qawaid' as CollectionKey);
 
 // declare any time for post
 const { post } = Astro.props;
@@ -33,9 +33,7 @@ const { Content } = await render(post);
         data-aos="fade-up-sm"
       />
 
-      <article
-        class="max-w-6xl mx-auto rounded-2xl md:rounded-[32px] p-5 md:px-[34px] md:py-[24px] bg-gradient"
-      >
+      <article class="max-w-6xl mx-auto rounded-2xl md:rounded-[32px] p-5 md:px-[34px] md:py-[24px] bg-gradient">
         <div class="content" data-aos="fade-up-sm">
           <Content />
         </div>
@@ -45,15 +43,9 @@ const { Content } = await render(post);
 
   <section class="section pt-0">
     <div class="container">
-      <h4 class="mb-11 text-center font-bold" data-aos="fade-up-sm">
-        Read more articles
-      </h4>
+      <h4 class="mb-11 text-center font-bold" data-aos="fade-up-sm">Qowaid yang lain</h4>
       <div class="row justify-center g-5">
-        {
-          allposts
-            .slice(0, 2)
-            .map((blog, i) => <BlogCard blog={blog} index={i} />)
-        }
+        {allposts.slice(0, 2).map((blog, i) => <BlogCard blog={blog} index={i} />)}
       </div>
     </div>
   </section>

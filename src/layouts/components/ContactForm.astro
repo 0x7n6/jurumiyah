@@ -1,5 +1,5 @@
 ---
-import Button from "@/shortcodes/Button";
+import Button from '@/shortcodes/Button';
 
 type Props = {
   email: string;
@@ -8,29 +8,16 @@ type Props = {
 const { email } = Astro.props;
 ---
 
-<div class="bg-background border-1 border-accent rounded-3xl p-6">
-  <form action=`mailto:${email}` class="flex flex-col items-center gap-y-10">
-    <div class="flex flex-row items-start gap-7 text-accent">
+<div class="bg-background border-1 border-accent rounded-3xl md:p-6 p-0">
+  <form action=`mailto:${email}` class="flex flex-col items-center md:gap-y-10 gap-y-5">
+    <div class="flex flex-row items-start md:gap-7 gap-3 text-accent">
       <input type="text" placeholder="First Name" class="input-contact" />
       <input type="text" placeholder="Last Name" class="input-contact" />
     </div>
-    <input
-      type="email"
-      placeholder="Email"
-      name="email"
-      class="input-contact"
-    />
-    <input
-      type="text"
-      placeholder="Subject"
-      name="subject"
-      class="input-contact"
-    />
-    <textarea name="body" class="input-contact" rows="6" placeholder="Message"
-    ></textarea>
-    <button
-      type="submit"
-      class="bg-linear-to-br from-secondary to-primary px-12 btn btn-primary focus:ring-0"
+    <input type="email" placeholder="Email" name="email" class="input-contact" />
+    <input type="text" placeholder="Subject" name="subject" class="input-contact" />
+    <textarea name="body" class="input-contact" rows="6" placeholder="Message"></textarea>
+    <button type="submit" class="bg-linear-to-br from-secondary to-primary px-12 btn btn-primary focus:ring-0"
       >Submit</button
     >
   </form>

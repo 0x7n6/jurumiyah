@@ -1,47 +1,29 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import { markdownify } from "@/lib/utils/textConverter";
-import ImageMod from "@/components/ImageMod.astro";
+import type { CollectionEntry } from 'astro:content';
+import { markdownify } from '@/lib/utils/textConverter';
+import ImageMod from '@/components/ImageMod.astro';
 
 type Props = {
-  data: CollectionEntry<"homepage">["data"]["whatwedo"];
+  data: CollectionEntry<'homepage'>['data']['whatwedo'];
 };
 
 const { data } = Astro.props;
 ---
 
 <section class="py-32 bg-primary">
-  <div
-    class="md:px-16 flex lg:flex-row flex-col justify-center items-center"
-    data-aos="fade-up-sm"
-    data-aos-delay="500"
-  >
+  <div class="md:px-16 flex lg:flex-row flex-col justify-center items-center" data-aos="fade-up-sm" data-aos-delay="50">
     <div class="xl:max-w-4xl w-full px-12">
-      <ImageMod
-        src={data?.image}
-        alt="kalam"
-        width={0}
-        height={0}
-        class="w-full h-auto"
-      />
+      <ImageMod src={data?.image} alt="kalam" width={0} height={0} class="w-full h-auto" />
     </div>
-    <div
-      class="px-14 md:px-0 mt-5 lg:mt-0 flex flex-col justify-center align-center text-center lg:text-left"
-    >
-      <h1
-        class="text-5xl lg:text-6xl font-bold"
-        set:html={markdownify(data.title)}
-      />
+    <div class="px-14 md:px-0 mt-5 lg:mt-0 flex flex-col justify-center align-center text-center lg:text-left">
+      <h1 class="text-5xl lg:text-6xl font-bold" set:html={markdownify(data.title)} />
       <hr class="sm:mb-12 md:mt-0 md:mb-12" />
       <ul class="sm:mt-0 lg:mt-0 mt-8 flex flex-col gap-8">
         {
           data.features.map((feature) => (
             <li class="flex flex-col">
-              <span
-                class="text-3xl font-bold"
-                set:html={markdownify(feature.split(":")[0])}
-              />
-              <span set:html={markdownify(feature.split(":")[1])} />
+              <span class="text-3xl font-bold" set:html={markdownify(feature.split(':')[0])} />
+              <span set:html={markdownify(feature.split(':')[1])} />
             </li>
           ))
         }

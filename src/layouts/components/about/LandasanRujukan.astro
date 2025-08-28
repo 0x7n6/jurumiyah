@@ -1,0 +1,41 @@
+---
+import { markdownify } from '@/lib/utils/textConverter';
+import ImageMod from '../ImageMod.astro';
+import { Image as AstroImage } from 'astro:assets';
+
+interface Section {
+  title: string;
+  icon: string;
+  body: string;
+}
+
+type Props = {
+  section: Section;
+  index: number;
+};
+
+const { section, index } = Astro.props;
+
+const imagePath = () => {
+  switch (section.icon) {
+    case 'BooksJurmiyah':
+      return '/images/books-jurumiyah.png';
+    case 'rd':
+      return '/images/rd.png';
+    default:
+      return '/images/books-jurumiyah.png'; // Atau gambar placeholder lain
+  }
+};
+---
+
+<div class="w-full max-w-[500px]" data-aos="fade-up-sm" data-aos-delay={250 + index * 100}>
+  <div
+    class="max-w-full bg-gradient hover:scale-102 transition-all duration-300 rounded-xl overflow-hidden h-full max-h-[500px]"
+  >
+    <div class="flex flex-col justify- items-center gap-4 p-4">
+      <img class="w-auto h-full max-h-[300px]" src={imagePath()} />
+      <p class="font-bold text-center" set:html={markdownify(section.title)} />
+      <p class="italic text-center text-accent" set:html={markdownify(section.body)} />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+---
+import { IoBook } from 'react-icons/io5';
+
+type Props = {
+  referensi: string;
+};
+
+const { referensi } = Astro.props;
+
+const referensiSplitted = referensi
+  .split('*')
+  .map((item) => item.trim())
+  .filter(Boolean);
+---
+
+<div class="container hover:scale-102 transition-all duration-300">
+  <div
+    class="relative flex flex-col items-center justify-center mt-10 gap-4 bg-primary p-8 rounded-3xl overflow-hidden text-lg"
+    data-aos="fade-up-sm"
+  >
+    <IoBook className="text-accent md:size-40 size-30" />
+    <ul class="list-disc list-inside text-justify">
+      {referensiSplitted.map((item) => <li class="my-5">{item}</li>)}
+    </ul>
+  </div>
+</div>

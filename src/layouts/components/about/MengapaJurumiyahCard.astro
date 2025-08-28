@@ -1,0 +1,38 @@
+---
+import { RiFocus2Fill } from 'react-icons/ri';
+import { PiArrowsInSimpleBold } from 'react-icons/pi';
+import { FaSearch } from 'react-icons/fa';
+import { RiUserCommunityFill } from 'react-icons/ri';
+
+interface Section {
+  title: string;
+  icon: string;
+  body: string;
+}
+
+type Props = {
+  section: Section;
+  index: number;
+};
+
+const { section, index } = Astro.props;
+
+const iconComponents = {
+  RiFocus2Fill: RiFocus2Fill,
+  PiArrowsInSimpleBold: PiArrowsInSimpleBold,
+  FaSearch: FaSearch,
+  RiUserCommunityFill: RiUserCommunityFill,
+};
+
+const IconComponent = iconComponents[section.icon as keyof typeof iconComponents];
+---
+
+<div class="w-full max-w-[500px]" data-aos="fade-up-sm" data-aos-delay={250 + index * 100}>
+  <div class="max-w-full bg-gradient hover:scale-102 transition-all duration-300 rounded-xl overflow-hidden">
+    <div class="flex flex-col justify-center items-center gap-4 p-4">
+      {IconComponent && <IconComponent className="w-12 h-12 text-white" />}
+      <p class="font-bold text-center">{section.title}</p>
+      <p class="italic text-center text-accent">{section.body}</p>
+    </div>
+  </div>
+</div>

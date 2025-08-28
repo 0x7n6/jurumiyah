@@ -1,11 +1,11 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import ImageMod from "@/components/ImageMod.astro";
-import { markdownify } from "@/lib/utils/textConverter";
-import Button from "@/shortcodes/Button";
+import type { CollectionEntry } from 'astro:content';
+import ImageMod from '@/components/ImageMod.astro';
+import { markdownify } from '@/lib/utils/textConverter';
+import Button from '@/shortcodes/Button';
 
 type Props = {
-  connection: CollectionEntry<"homepage">["data"]["connection"];
+  connection: CollectionEntry<'homepage'>['data']['connection'];
 };
 
 const { connection } = Astro.props;
@@ -13,17 +13,11 @@ const { connection } = Astro.props;
 
 <section
   class="py-16 flex flex-col lg:justify-between justify-center items-center lg:flex-row gap-x-24 gap-y-10 container mx-auto"
-  data-aos="fade-left-sm"
-  data-aos-delay={1500 + 600}
+  data-aos="fade-up-sm"
+  data-aos-delay="50"
 >
   <div class="lg:max-w-3xl">
-    <ImageMod
-      src={connection?.image}
-      alt="connection"
-      width={0}
-      height={0}
-      class="w-full rounded-4xl"
-    />
+    <ImageMod src={connection?.image} alt="connection" width={0} height={0} class="w-full rounded-4xl" />
   </div>
   <div>
     <h3

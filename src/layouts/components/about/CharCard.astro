@@ -1,0 +1,86 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface TeamMember {
+  image: string;
+  name: string;
+  quotes: string;
+  role: string;
+  social_media: {
+    github: string;
+    linkedin: string;
+    instagram: string;
+    blog: string;
+  };
+}
+
+type Props = {
+  team_member: TeamMember;
+  index: number;
+};
+
+const { team_member, index } = Astro.props;
+---
+
+<div data-aos="fade-up-sm" data-aos-delay={250 + index * 100}>
+  <div class="w-full bg-gradient hover:scale-102 transition-all duration-300 rounded-xl overflow-hidden">
+    <div class="md:p-8 p-4 flex md:flex-row flex-col justify-between items-center gap-3">
+      <div class="flex md:flex-row flex-col gap-5 md:gap-10">
+        <div
+          style=`--member-image: url(${team_member.image})`
+          class="bg-[image:var(--member-image)] bg-cover bg-center rounded-full p-20 max-w-fit self-center"
+        >
+        </div>
+        <div class="py-3 flex flex-col justify-between">
+          <div>
+            <h6 class="font-bold text-center md:text-start text-md" set:html={team_member.name} />
+            <p class="text-center md:text-start" set:html={team_member.role} />
+            <!-- <p class="mt-2 italic text-center text-accent font-semibold" set:html={team_member.quotes} /> -->
+          </div>
+
+          <div class="flex flex-row md:gap-3 gap-2 justify-center md:justify-start">
+            {
+              team_member.social_media.github ? (
+                <a href={team_member.social_media.github}>
+                  <Icon name="github" class="transition duration-300 md:w-10 w-9 hover:text-accent h-auto" />
+                </a>
+              ) : (
+                ''
+              )
+            }
+
+            {
+              team_member.social_media.instagram ? (
+                <a href={team_member.social_media.instagram}>
+                  <Icon name="instagram" class="transition duration-300 md:w-10 w-9 hover:text-accent h-auto" />
+                </a>
+              ) : (
+                ''
+              )
+            }
+
+            {
+              team_member.social_media.linkedin ? (
+                <a href={team_member.social_media.linkedin}>
+                  <Icon name="linkedin" class="transition duration-300 md:w-10 w-9 hover:text-accent h-auto" />
+                </a>
+              ) : (
+                ''
+              )
+            }
+
+            {
+              team_member.social_media.blog ? (
+                <a href={team_member.social_media.blog}>
+                  <Icon name="website" class="transition duration-300 md:w-10 w-9 hover:text-accent h-auto" />
+                </a>
+              ) : (
+                ''
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

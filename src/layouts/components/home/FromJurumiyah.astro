@@ -1,30 +1,23 @@
 ---
-import Matn from "@/components/home/Matn.astro";
-import Qawaid from "@/components/home/Qawaid.astro";
-import Connection from "@/components/home/Connection.astro";
-import type { CollectionEntry } from "astro:content";
-import { markdownify } from "@/lib/utils/textConverter";
+import Matn from '@/components/home/Matn.astro';
+import Qawaid from '@/components/home/Qawaid.astro';
+import Connection from '@/components/home/Connection.astro';
+import type { CollectionEntry } from 'astro:content';
+import { markdownify } from '@/lib/utils/textConverter';
 
 type Props = {
-  data: CollectionEntry<"homepage">["data"]["fromjurumiyah"];
-  matn: CollectionEntry<"homepage">["data"]["matn"];
-  qawaid: CollectionEntry<"homepage">["data"]["qawaid"];
-  connection: CollectionEntry<"homepage">["data"]["connection"];
+  data: CollectionEntry<'homepage'>['data']['fromjurumiyah'];
+  matn: CollectionEntry<'homepage'>['data']['matn'];
+  qawaid: CollectionEntry<'homepage'>['data']['qawaid'];
+  connection: CollectionEntry<'homepage'>['data']['connection'];
 };
 
 const { matn, qawaid, connection, data } = Astro.props;
 ---
 
 <section class="py-24 bg-primary flex flex-col justify-center gap-10">
-  <div
-    class="px-4 text-center text-text-light"
-    data-aos="fade-up-sm"
-    data-aos-delay={1500}
-  >
-    <h2
-      class="text-4xl lg:text-5xl font-extrabold text-secondary mb-4"
-      set:html={markdownify(data?.title)}
-    />
+  <div class="px-4 text-center text-text-light" data-aos="fade-up-sm" data-aos-delay={50}>
+    <h2 class="text-4xl lg:text-5xl font-extrabold text-secondary mb-4" set:html={markdownify(data?.title)} />
     <p class="max-w-2xl mx-auto" set:html={markdownify(data?.subtitle)} />
   </div>
   <Matn matn={matn} />
