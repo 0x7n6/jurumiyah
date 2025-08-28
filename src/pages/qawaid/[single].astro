@@ -4,6 +4,7 @@ import Base from '@/layouts/Base.astro';
 import { getSinglePage } from '@/lib/contentParser.astro';
 import { markdownify } from '@/lib/utils/textConverter';
 import { render, type CollectionKey } from 'astro:content';
+import SidebarTocbot from '@/components/SidebarTocbot.astro';
 
 export async function getStaticPaths() {
   const allposts = await getSinglePage('qawaid');
@@ -18,7 +19,6 @@ export async function getStaticPaths() {
 
 const allposts = await getSinglePage('qawaid' as CollectionKey);
 
-// declare any time for post
 const { post } = Astro.props;
 const { title, description } = post.data;
 const { Content } = await render(post);
@@ -26,18 +26,22 @@ const { Content } = await render(post);
 
 <Base title=`Jurumiyah - ${title}` description={description}>
   <section class="section pt-50">
-    <div class="container">
+    <div>
       <h2
         set:html={markdownify(title)}
         class="font-secondary font-bold text-center text-balance mb-20"
         data-aos="fade-up-sm"
       />
-
-      <article class="max-w-6xl mx-auto rounded-2xl md:rounded-[32px] p-5 md:px-[34px] md:py-[24px] bg-gradient">
-        <div class="content" data-aos="fade-up-sm">
-          <Content />
-        </div>
-      </article>
+      <div class="flex flex-row gap-2 justify-center md:px-0 px-4">
+        <SidebarTocbot />
+        <article
+          class="max-w-6xl flex flex-row rounded-2xl md:rounded-[32px] p-5 md:px-[34px] md:py-[24px] bg-gradient"
+        >
+          <div class="content" data-aos="fade-up-sm">
+            <Content />
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
