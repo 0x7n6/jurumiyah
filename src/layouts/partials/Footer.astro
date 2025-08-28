@@ -1,32 +1,32 @@
 ---
-import config from "@/config/config.json";
-import { markdownify } from "@/lib/utils/textConverter";
-import ImageMod from "@/components/ImageMod.astro";
+import config from '@/config/config.json';
+import { markdownify } from '@/lib/utils/textConverter';
+import ImageMod from '@/components/ImageMod.astro';
 
 const { copyright } = config.params;
 ---
 
-<footer class="py-5 px-16 flex flex-col justify-between bg-neutral-800">
+<footer class="py-3 px-16 flex flex-col justify-between bg-neutral-800">
   <div class="flex flex-col lg:flex-row justify-between mb-5 md:mb-4 gap-6">
-    <div class="flex flex-col gap-2">
+    <div class="flex flex-row gap-2 w-full">
       <a href="/">
         <ImageMod
-          src={config.site.logo}
+          src={config.site.logo_single}
           alt="footer-logo"
           width={0}
           height={0}
-          class="max-w-3xs cursor-pointer"
+          class="max-w-[50px] cursor-pointer"
         />
       </a>
-      <p class="text-secondary max-w-2xs">
-        Menghubungkan Kaidah <span class="text-text-light"
-          >untuk membangun Makna</span
-        >
-      </p>
+      <div class="max-w-[3px] w-full h-full bg-white"></div>
+      <div class="flex flex-col justify-between">
+        <p class="text-light font-bold text-xl">Jurumiyah.ID</p>
+        <p class="text-secondary text-sm">
+          Menghubungkan Kaidah <span class="text-text-light">untuk membangun Makna</span>
+        </p>
+      </div>
     </div>
-    <ul
-      class="flex flex-col lg:flex-row text-xl font-bold items-start lg:items-center gap-3 lg:gap-10 lg:mb-0 mb-6"
-    >
+    <ul class="flex flex-row text-xl font-bold items-center justify-between gap-3 lg:gap-10 lg:mb-0 mb-6">
       <li>
         <a
           class="w-full h-auto border-3 border-transparent hover:border-b-secondary transition"
@@ -42,5 +42,5 @@ const { copyright } = config.params;
     </ul>
   </div>
   <hr class="mb-4" />
-  <p class="text-center" set:html={markdownify(copyright)} />
+  <p class="text-center text-sm" set:html={markdownify(copyright)} />
 </footer>
