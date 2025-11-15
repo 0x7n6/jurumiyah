@@ -21,7 +21,7 @@ whatwedo:
   features:
     - "Pahami: Belajar nahwu bukan sekadar hafalan, tapi pemahaman konsep."
     - "Telusuri: Telusuri kaidah dengan sistem pencarian kata kunci."
-    - "Hunbungkan: Temukan hubungan antar konsep dengan referensi silang."
+    - "Hubungkan: Temukan hubungan antar konsep dengan referensi silang."
 
 collaborate:
   header: "Belajar kapan pun, dimana pun"
