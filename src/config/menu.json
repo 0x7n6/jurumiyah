@@ -1,7 +1,7 @@
 {
   "main": [
     {
-      "name": "Home",
+      "name": "Beranda",
       "url": "/"
     },
     {
@@ -13,11 +13,11 @@
       "url": "/matn"
     },
     {
-      "name": "About",
+      "name": "Tentang",
       "url": "/about"
     },
     {
-      "name": "Contact",
+      "name": "Kontak",
       "url": "/contact"
     }
   ]
