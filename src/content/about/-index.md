@@ -3,8 +3,8 @@ title: "Jurumiyah - About Us"
 meta_title: "Jurumiyah - About Us"
 description: "About us page"
 body:
-  title: "About Jurumiyah.ID"
-  motto: "**Jurumiyah.ID** adalah proyek digitalisasi pembelajaran **qawaʿid nahwu** berbasis *Matn al-Ajurrumiyyah* yang dikembangkan dalam skema **PTM (Penelitian Tesis Magister)**. Tujuan kami sederhana yaitu menghadirkan ajaran dasar nahwu secara **ringkas, terstruktur, dapat ditelusuri**, dan tetap **setia pada rujukan klasik**, sembari memanfaatkan antarmuka modern yang ramah pembelajar."
+  title: "Tentang Jurumiyah Digital"
+  motto: "**Jurumiyah Digital** adalah proyek digitalisasi pembelajaran **qawaʿid nahwu** berbasis *Matn al-Ajurrumiyyah* yang dikembangkan dalam skema **PTM (Penelitian Tesis Magister)**. Tujuan kami sederhana yaitu menghadirkan ajaran dasar nahwu secara **ringkas, terstruktur, dapat ditelusuri**, dan tetap **setia pada rujukan klasik**, sembari memanfaatkan antarmuka modern yang ramah pembelajar."
   quote_arb: " نحوٌ رقميّ، سهلٌ، مُعاصر "
   quote_lat: "Nahwu digital yang mudah dan mutakhir."
   section_1:
