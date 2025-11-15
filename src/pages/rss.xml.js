@@ -5,7 +5,7 @@ export async function GET(context) {
   const posts = await getCollection("qawaid");
 
   return rss({
-    title: "Jurumiyah.ID",
+    title: "Jurumiyah Digital",
     description: "Menghubungkan Kaidah Untuk Membangun Makna",
     site: context.site,
     items: posts.map((post) => ({
