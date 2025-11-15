@@ -35,7 +35,7 @@ body:
 
       - title: "Metode pengembangan"
         icon: "rd"
-        body: "Memadukan **R&D** dan praktik **SDLC**."
+        body: "Memadukan **R&D Model Addie** dan adaptasi **(SDLC) Software Development Life Cycle**."
 
   section_3:
       title: "Penggunaan Situs Web"
