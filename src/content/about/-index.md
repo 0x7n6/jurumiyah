@@ -126,5 +126,21 @@ body:
   * Sembiring A, Lubis M, Perdana I, Ramadhan YZ, dan Permata NA. Design and Development of History Learning Media Prototype to Enhance Student Engagement and Comprehension: Integration of SDLC and Bloom’s Taxonomy. Prosiding 12th International Conference on Cyber and IT Service Management (CITSM), 2024.
   * Creswell JW. Educational Research: Planning, Conducting, and Evaluating Quantitative and Qualitative Research. Edisi ke-5. Pearson Education, Inc., 2015.
   * Christanto HJ, dan Singgalen YA. Analysis and Design of Student Guidance Information System through Software Development Life Cycle (SDLC) and Waterfall Model. Journal of Information Systems and Informatics, 2023.
-  * Rengganis PN, Suhayati MSM, dan Sutara BSB. THE APPLICATION OF THE SDLC WATERFALL METHOD IN DEVELOPING AN AUDIT APPLICATION FOR THE SUMEDANG REGENCY INSPECTORATE. Jurnal Riset Teknik Informatika, 2024."
+  * Rengganis PN, Suhayati MSM, dan Sutara BSB. THE APPLICATION OF THE SDLC WATERFALL METHOD IN DEVELOPING AN AUDIT APPLICATION FOR THE SUMEDANG REGENCY INSPECTORATE. Jurnal Riset Teknik Informatika, 2024.
+  * Ghazzi, Najm al-Din. Sharh al-Ajrumiyyah. Beirut: Dar Ibn Hazm, 2021
+  * Ali, F. Al-Jurumiyah: Relevansi dalam Kurikulum Bahasa Arab Modern. Jurnal Bahasa Arab dan Keilmuan Islam, 9(2), 2018
+  * Farid, T. Kitab Al-Jurumiyah sebagai Dasar Tata Bahasa Arab. Jurnal Pendidikan dan Studi Islam, 7(2), 2019
+  * Amin, S. Ilmu Nahwu dan Implementasinya dalam Pendidikan Kontemporer. Medan: Penerbit UIN Press, 2017
+  * Malik, A. Tradisi Ilmu Nahwu di Dunia Islam. Malang: Universitas Negeri Malang Press, 2020
+  * Batalipu, A.; Miolo, M. I.; & Simbala, F. W. Kontribusi Abdullah Muhammad bin Daud Ash-Shanhaji (Ibnu Ajurrum) dalam Perkembangan Pembelajaran Kaidah Nahwu. Ta’dib, 23(1), 2025
+  * Trisnawati; Dewantoro; & Mazdiyana. Development of a Website-Based Online Learning Mode as a Means of Increasing Student Independence in Learning. JLCEdu: Journal of Learning and Character Education, 2(2), 2022
+  * Madiah, M.; Ng, K. X.; Tan, Y. W.; Tan, Z. H.; Chong, Z. T.; & Chan, J. X. Wix for Web Development and the Application of the Waterfall Model and Project Based Learning for Project Completion: A Case Study. Journal of Informatics and Web Engineering, 3(2), 2024
+  * Ardiansyah, D.; & Purnamasari, A. I. Perancangan Website Pembelajaran Bahasa Jepang dengan Fokus Materi Klausa melalui Metode Waterfall. Jurnal Informatika Terpadu, 10(1), 2024."
 ---
+
+
+
+
+
+
+

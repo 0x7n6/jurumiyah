@@ -41,20 +41,20 @@ matn:
   image: "/images/from-jurumiyah-1.jpg"
   subtitle: "Matan, kaidah-kaidah terpilih, serta penjelasan dari berbagai syarah klasik"
   button:
-    label: "Baca Selengkapnya..."
+    label: "Selengkapnya..."
     link: "/matn"
 qawaid:
   title: "Qawaid"
   image: "/images/from-jurumiyah-2.jpg"
   subtitle: "Setiap kalimat matn disertai kaidah dasar nahwu yang relevan. Dibagi menjadi sub-kategori seperti isim, fi'il, jumlah, dll."
   button:
-    label: "Baca Selengkapnya..."
+    label: "Selengkapnya..."
     link: "/qawaid"
 connection:
   title: "Hubungan"
   image: "/images/from-jurumiyah-3.jpg"
   subtitle: "Uraian ringkas dan akses link ke kaidah sesuai dengan kata kunci pencarian yang di cari."
   button:
-    label: "Baca Selengkapnya..."
+    label: "Selengkapnya..."
     link: "/qawaid"
 ---
