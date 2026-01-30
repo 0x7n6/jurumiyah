@@ -129,86 +129,104 @@ function SearchBar() {
       data-aos-delay="300"
     >
       {/* Search Input Label */}
-      <label className="relative block">
-        <span className="absolute inset-y-0 md:left-5 left-4 flex items-center">
+      <label className="relative block group">
+        <span className="absolute inset-y-0 md:left-5 left-4 flex items-center pointer-events-none">
           <svg
-            className="h-7 w-7 fill-secondary"
+            className="h-6 w-6 fill-secondary group-focus-within:fill-secondary/80 transition-colors"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 30 30"
           >
             <path d="M 13 3 C 7.4889971 3 3 7.4889971 3 13 C 3 18.511003 7.4889971 23 13 23 C 15.396508 23 17.597385 22.148986 19.322266 20.736328 L 25.292969 26.707031 A 1.0001 1.0001 0 1 0 26.707031 25.292969 L 20.736328 19.322266 C 22.148986 17.597385 23 15.396508 23 13 C 23 7.4889971 18.511003 3 13 3 z M 13 5 C 17.430123 5 21 8.5698774 21 13 C 21 17.430123 17.430123 21 13 21 C 8.5698774 21 5 17.430123 5 13 C 5 8.5698774 8.5698774 5 13 5 z"></path>
           </svg>
         </span>
+        
+        {/* INPUT FIELD: Fuwari Style applied here */}
         <input
           type="text"
           placeholder="Search..."
           onChange={(e) => setInputValue(e.target.value)}
           value={inputValue}
-          className="w-full bg-primary/70 pl-14 pr-4 py-4 border-none rounded-4xl text-text-light text-2xl focus:outline-none focus:ring-secondary focus:ring-2 transition"
+          className="w-full pl-14 pr-12 py-3 rounded-full text-lg transition-all duration-300
+                     bg-card/80 backdrop-blur-md
+                     border border-border
+                     text-text placeholder:text-text-muted
+                     focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-secondary"
         />
+        
         {inputValue && (
-          <span
-            className="absolute inset-y-0 md:right-5 right-4 top-1 flex items-center cursor-pointer hover:opacity-80 transition-all"
+          <button
+            type="button"
+            className="absolute inset-y-0 md:right-5 right-4 flex items-center cursor-pointer hover:opacity-70 transition-opacity"
             onClick={removeValue}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 30 30"
+              viewBox="0 0 24 24"
+              fill="none"
               stroke="currentColor"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="lucide lucide-x-icon lucide-x h-7 w-7 fill-secondary"
+              className="h-6 w-6 text-secondary"
             >
               <path d="M18 6 6 18" />
               <path d="m6 6 12 12" />
             </svg>
-          </span>
+          </button>
         )}
       </label>
 
-      {/* It's positioned absolutely relative to the parent and takes its full width */}
-      <div className="absolute w-full mt-4 text-secondary z-10">
+      {/* DROPDOWN RESULTS */}
+      <div className="absolute w-full mt-2 z-20">
+        
+        {/* Loading State */}
         {isLoading && (
-          <div className="bg-background/90 rounded-lg p-4 text-center text-primary">
+          <div className="rounded-2xl p-4 text-center text-text border border-border bg-card/90 backdrop-blur-xl">
             Loading...
           </div>
         )}
+        
+        {/* Error State */}
         {error && (
           <div
-            className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg"
+            className="bg-red-100/90 dark:bg-red-900/50 border border-red-400 text-red-700 dark:text-red-200 px-4 py-3 rounded-2xl backdrop-blur-md"
             role="alert"
           >
             <p>{error}</p>
           </div>
         )}
+        
+        {/* Results Found */}
         {searchResult && searchResult.hits.length > 0 && (
-          <div className="bg-background/90 backdrop-blur-sm rounded-lg shadow-lg overflow-hidden">
-            <ul className="bg-background">
+          <div className="rounded-2xl shadow-2xl overflow-hidden border border-border bg-card/90 backdrop-blur-xl">
+            <ul className="divide-y divide-border/50">
               {searchResult.hits.map((hit) => (
                 <li key={hit.slug}>
                   <a
                     href={`/qawaid/${hit.slug}`}
-                    className="block p-3 hover:bg-secondary/75 transition-colors"
+                    className="block p-4 hover:bg-secondary/10 transition-colors duration-200"
                   >
-                    <strong className="text-text-light font-secondary">
+                    <strong className="block text-lg text-text font-secondary mb-1">
                       {hit.title}
                     </strong>
-                    <p className="text-sm text-text-light">{hit.description}</p>
+                    <p className="text-sm text-text-muted line-clamp-2">
+                      {hit.description}
+                    </p>
                   </a>
                 </li>
               ))}
-              <p className="text-sm text-secondary font-extrabold text-center p-4 bg-background">
+              <li className="text-xs text-text-muted font-bold text-center p-3 bg-surface/50">
                 Found {searchResult.estimatedTotalHits} results in{" "}
                 {searchResult.processingTimeMs}ms
-              </p>
+              </li>
             </ul>
           </div>
         )}
-        {/* If there is no data, show this section */}
+        
+        {/* No Results */}
         {searchResult && searchResult.hits.length === 0 && (
-          <div className="bg-background/90 backdrop-blur-sm rounded-lg shadow-lg overflow-hidden">
-            <p className="p-4 text-text-light">No results found</p>
+          <div className="rounded-2xl shadow-2xl overflow-hidden border border-border bg-card/90 backdrop-blur-xl">
+            <p className="p-4 text-text text-center">No results found</p>
           </div>
         )}
       </div>

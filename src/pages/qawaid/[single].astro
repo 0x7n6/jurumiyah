@@ -18,37 +18,51 @@ export async function getStaticPaths() {
 }
 
 const allposts = await getSinglePage('qawaid' as CollectionKey);
-
 const { post } = Astro.props;
 const { title, description } = post.data;
 const { Content } = await render(post);
 ---
 
-<Base title=`Jurumiyah - ${title}` description={description}>
-  <section class="section pt-50">
-    <div>
+<Base title={`Jurumiyah - ${title}`} description={description}>
+  <section class="section pt-32 lg:pt-48 pb-10">
+    <div class="container px-4">
+      
+      {/* Title Header */}
       <h2
         set:html={markdownify(title)}
-        class="font-secondary font-bold text-center text-balance mb-20"
+        class="font-secondary font-bold text-center text-4xl text-text mb-16"
         data-aos="fade-up-sm"
       />
-      <div class="flex flex-row gap-2 justify-center md:px-0 px-4">
-        <SidebarTocbot />
+
+      {/* Main Layout */}
+      <div class="flex flex-col lg:flex-row gap-8 justify-center items-start">
+        
+        {/* Sidebar */}
+        <aside class="hidden lg:block w-full lg:w-[250px] shrink-0" data-aos="fade-right-sm">
+          <SidebarTocbot />
+        </aside>
+
+        {/* Article Card */}
         <article
-          class="max-w-6xl flex flex-row rounded-2xl md:rounded-[32px] p-5 md:px-[34px] md:py-[24px] bg-gradient"
+        class="max-w-6xl flex flex-row rounded-2xl md:rounded-[32px] p-5 md:px-[34px] md:py-[24px] 
+        bg-card border border-border shadow-xl backdrop-blur-md
+        transition-colors duration-300"
         >
-          <div class="content" data-aos="fade-up-sm">
+          <div class="content prose max-w-none dark:prose-invert" data-aos="fade-up-sm">
             <Content />
           </div>
         </article>
+
       </div>
     </div>
   </section>
 
-  <section class="section pt-0">
+  {/* Related Posts */}
+  <section class="section pt-10 pb-20">
     <div class="container">
-      <h4 class="mb-11 text-center font-bold" data-aos="fade-up-sm">Qowaid yang lain</h4>
+      <h4 class="mb-10 text-center font-bold text-2xl text-text" data-aos="fade-up-sm">Qowaid Lainnya</h4>
       <div class="row justify-center g-5">
+        {/* Pastikan BlogCard juga sudah menggunakan bg-card di dalamnya */}
         {allposts.slice(0, 2).map((blog, i) => <BlogCard blog={blog} index={i} />)}
       </div>
     </div>

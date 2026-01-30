@@ -3,7 +3,7 @@ import '@/styles/tocbot-matn.css';
 ---
 
 <div
-  class="js-toc bg-primary rounded-2xl md:rounded-[32px] p-3 w-full max-w-[300px] overflow-auto h-full sticky top-2 font-secondary text-xl text-end"
+  class="js-toc bg-card border border-border shadow-sm text-text rounded-2xl md:rounded-[32px] p-5 w-full max-w-[300px] sticky top-28 max-h-[calc(100vh-120px)] overflow-y-auto font-secondary text-xl text-end transition-colors duration-300"
 >
 </div>
 
@@ -43,12 +43,36 @@ import '@/styles/tocbot-matn.css';
       headingSelector: 'h2, h3',
       hasInnerContainers: true,
       scrollSmooth: true,
+      scrollSmoothOffset: -100,
+      headingsOffset: 100,
     });
   }
 
-  tocbot.refresh();
-
   document.addEventListener('astro:page-load', initTocbot);
-
   initTocbot();
 </script>
+
+<style is:global>
+  /* Menggunakan CSS Standard agar tidak error saat build */
+  .js-toc a {
+    display: block;
+    text-decoration: none;
+    padding: 0.25rem 0;
+    transition: color 0.2s ease, opacity 0.2s ease;
+    
+    /* Gunakan variabel global langsung */
+    color: var(--color-text);
+    opacity: 0.7; /* Setara /70 */
+  }
+  
+  .js-toc a:hover {
+    color: var(--color-secondary);
+    opacity: 1;
+  }
+
+  .js-toc a.is-active-link {
+    color: var(--color-secondary);
+    font-weight: 700; /* Bold */
+    opacity: 1;
+  }
+</style>

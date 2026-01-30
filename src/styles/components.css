@@ -14,7 +14,8 @@
   li {
     @apply inline-block;
     a {
-      @apply flex h-9 w-9 items-center justify-center rounded bg-primary text-center leading-9 text-white;
+      /* bg-primary itu berbahaya buat background (bisa kebalik) */
+      @apply flex h-9 w-9 items-center justify-center rounded bg-secondary text-center leading-9 text-white;
       svg {
         @apply h-5 w-5;
       }
@@ -116,6 +117,7 @@
 /* content style */
 .content {
   @apply prose max-w-none;
+
   @apply prose-headings:mb-[.3em] prose-headings:mt-[3.75rem] prose-headings:text-text-light first:prose-headings:mt-[.6em];
   @apply prose-h1:text-h1-sm md:prose-h1:text-h1;
   @apply prose-h2:text-h2-sm md:prose-h2:text-h2;
@@ -123,17 +125,26 @@
   @apply prose-h4:text-h4;
   @apply prose-h5:text-h5;
   @apply prose-h6:text-h6;
+
   @apply prose-img:max-w-full prose-img:rounded;
   @apply prose-hr:border-border;
+
   @apply prose-p:mb-6 prose-p:leading-[160%] prose-p:text-text;
-  @apply prose-blockquote:rounded-lg prose-blockquote:border prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:bg-primary prose-blockquote:p-5 prose-blockquote:md:px-8 prose-blockquote:md:py-10 prose-blockquote:text-xl prose-blockquote:not-italic prose-blockquote:text-text;
+
+  /* blockquote: jangan bg-primary karena itu "warna teks utama" (kebalik tema) */
+  @apply prose-blockquote:rounded-lg prose-blockquote:border prose-blockquote:border-l-4 prose-blockquote:border-secondary prose-blockquote:bg-surface prose-blockquote:p-5 prose-blockquote:md:px-8 prose-blockquote:md:py-10 prose-blockquote:text-xl prose-blockquote:not-italic prose-blockquote:text-text;
+
   @apply prose-pre:rounded-lg prose-pre:bg-text-light;
   @apply prose-code:px-1 prose-code:text-primary;
+
   @apply prose-strong:text-text;
+
   @apply prose-a:text-text prose-a:underline prose-a:hover:text-primary;
+
   @apply prose-ul:mb-6;
   @apply prose-ol:mb-6;
   @apply prose-li:text-text prose-li:leading-[160%];
+
   @apply prose-table:relative prose-table:overflow-hidden prose-table:rounded-lg prose-table:before:absolute prose-table:before:left-0 prose-table:before:top-0 prose-table:before:h-full prose-table:before:w-full prose-table:before:rounded-[inherit] prose-table:before:border prose-table:before:content-[""];
   @apply prose-thead:border-border prose-thead:bg-text-light;
   @apply prose-th:relative prose-th:z-10 prose-th:px-4 prose-th:py-[18px] prose-th:text-text;

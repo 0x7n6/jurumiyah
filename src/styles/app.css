@@ -1,43 +1,37 @@
-/* Menghilangkan margin dan padding default dari browser */
+/* Global reset + theme-driven base colors */
 html,
 body {
   position: relative;
   height: 100%;
   margin: 0;
   padding: 0;
-  background: #eee;
+
+  /* ✅ follow theme variables from main.css */
+  background-color: var(--color-background);
+  color: var(--color-text);
 }
 
-/* Mengatur kontainer utama Swiper agar memenuhi seluruh layar */
+/* Swiper container full height */
 .mySwiper {
   width: 100%;
-  height: 100vh; /* Ini adalah kunci untuk membuat slider memenuhi tinggi layar */
+  height: 100vh;
 }
 
-/* Styling untuk setiap slide */
+/* Swiper slide layout */
 .swiper-slide {
   text-align: center;
   font-size: 18px;
 
-  /* Pusatkan konten di dalam slide */
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-/* Memberi warna latar belakang berbeda untuk setiap slide agar mudah dibedakan */
-.swiper-slide:nth-child(1) {
-  background-color: #a7c5eb;
-}
-.swiper-slide:nth-child(2) {
-  background-color: #f2a6a6;
-}
-.swiper-slide:nth-child(3) {
-  background-color: #b3e2b3;
-}
-.swiper-slide:nth-child(4) {
-  background-color: #f7d59c;
-}
+/* Example slide colors (kalau ini cuma demo, boleh nanti dihapus) */
+.swiper-slide:nth-child(1) { background-color: #a7c5eb; }
+.swiper-slide:nth-child(2) { background-color: #f2a6a6; }
+.swiper-slide:nth-child(3) { background-color: #b3e2b3; }
+.swiper-slide:nth-child(4) { background-color: #f7d59c; }
 
 .slide-content {
   color: #333;

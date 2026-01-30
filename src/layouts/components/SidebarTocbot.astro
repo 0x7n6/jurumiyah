@@ -2,7 +2,7 @@
 import '@/styles/tocbot.css';
 ---
 
-<div class="js-toc text-sm bg-primary rounded-2xl md:rounded-[32px] p-3 w-full max-w-[250px] h-full sticky top-10">
+<div class="js-toc text-sm bg-card border border-border shadow-sm rounded-2xl md:rounded-[32px] p-5 w-full max-w-[250px] h-full sticky top-24 max-h-[calc(100vh-120px)] overflow-y-auto">
 </div>
 
 <script>
@@ -12,9 +12,8 @@ import '@/styles/tocbot.css';
     tocbot.destroy();
 
     const content = document.querySelector('.content');
-    if (!content) {
-      return;
-    }
+    if (!content) return;
+    
     const headings = content.querySelectorAll('h3, h4, h5');
     const slugCounts = {};
 
@@ -41,10 +40,32 @@ import '@/styles/tocbot.css';
       headingSelector: 'h3, h4, h5',
       hasInnerContainers: true,
       scrollSmooth: true,
+      scrollSmoothOffset: -100,
+      headingsOffset: 100,
     });
   }
 
   document.addEventListener('astro:page-load', initTocbot);
-
   initTocbot();
 </script>
+
+<style is:global>
+  /* Styling Link agar terlihat di Light/Dark */
+  .js-toc a {
+    display: block;
+    padding: 0.25rem 0;
+    color: var(--color-text);
+    opacity: 0.8;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .js-toc a:hover {
+    color: var(--color-secondary);
+    opacity: 1;
+  }
+  .js-toc a.is-active-link {
+    color: var(--color-secondary);
+    font-weight: bold;
+    opacity: 1;
+  }
+</style>

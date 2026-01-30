@@ -12,61 +12,85 @@
   animation: spin 60s linear infinite;
 }
 
+html:not([data-aos-initialized]) [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 /* aos animation */
+/* aos animation (no nesting, guaranteed works) */
 [data-aos="fade-up-sm"] {
   transform: translateY(30px);
   opacity: 0;
   transition-property: transform, opacity;
-  &.aos-animate {
-    transform: translateY(0);
-    opacity: 1;
-  }
+  transition-duration: 450ms;
+  transition-timing-function: ease-out;
 }
+[data-aos="fade-up-sm"].aos-animate {
+  transform: translateY(0);
+  opacity: 1;
+}
+
 [data-aos="fade-down-sm"] {
   transform: translateY(-15px);
   opacity: 0;
   transition-property: transform, opacity;
-  &.aos-animate {
-    transform: translateY(0);
-    opacity: 1;
-  }
+  transition-duration: 450ms;
+  transition-timing-function: ease-out;
 }
+[data-aos="fade-down-sm"].aos-animate {
+  transform: translateY(0);
+  opacity: 1;
+}
+
 [data-aos="fade-left-sm"] {
   transform: translateX(30px);
   opacity: 0;
   transition-property: transform, opacity;
-  &.aos-animate {
-    transform: translateX(0);
-    opacity: 1;
-  }
+  transition-duration: 450ms;
+  transition-timing-function: ease-out;
 }
+[data-aos="fade-left-sm"].aos-animate {
+  transform: translateX(0);
+  opacity: 1;
+}
+
 [data-aos="fade-right-sm"] {
   transform: translateX(-30px);
   opacity: 0;
   transition-property: transform, opacity;
-  &.aos-animate {
-    transform: translateX(0);
-    opacity: 1;
-  }
+  transition-duration: 450ms;
+  transition-timing-function: ease-out;
 }
+[data-aos="fade-right-sm"].aos-animate {
+  transform: translateX(0);
+  opacity: 1;
+}
+
 [data-aos="zoom-out-sm"] {
   transform: scale(1.05);
   opacity: 0.5;
   transition-property: transform, opacity;
-  &.aos-animate {
-    transform: scale(1);
-    opacity: 1;
-  }
+  transition-duration: 450ms;
+  transition-timing-function: ease-out;
 }
+[data-aos="zoom-out-sm"].aos-animate {
+  transform: scale(1);
+  opacity: 1;
+}
+
 [data-aos="zoom-in-sm"] {
   transform: scale(0.9);
   opacity: 0.5;
   transition-property: transform, opacity;
-  &.aos-animate {
-    transform: scale(1);
-    opacity: 1;
-  }
+  transition-duration: 450ms;
+  transition-timing-function: ease-out;
 }
+[data-aos="zoom-in-sm"].aos-animate {
+  transform: scale(1);
+  opacity: 1;
+}
+
 
 @keyframes line-slide {
   0% {

@@ -15,11 +15,15 @@ type Props = {
 const { matn, qawaid, connection, data } = Astro.props;
 ---
 
-<section class="py-24 bg-primary flex flex-col justify-center gap-10">
-  <div class="px-4 text-center text-text-light" data-aos="fade-up-sm" data-aos-delay={50}>
-    <h2 class="text-4xl lg:text-5xl font-extrabold text-secondary mb-4" set:html={markdownify(data?.title)} />
-    <p class="max-w-2xl mx-auto" set:html={markdownify(data?.subtitle)} />
+<section class="py-24 bg-background flex flex-col justify-center gap-10 text-text">
+  <div class="px-4 text-center" data-aos="fade-up-sm" data-aos-delay={50}>
+    <h2
+      class="text-4xl lg:text-5xl font-extrabold text-secondary mb-4"
+      set:html={markdownify(data?.title)}
+    />
+    <p class="max-w-2xl mx-auto text-text-muted" set:html={markdownify(data?.subtitle)} />
   </div>
+
   <Matn matn={matn} />
   <Qawaid qawaid={qawaid} />
   <Connection connection={connection} />

@@ -14,7 +14,7 @@ form {
   @apply p-8;
 }
 .form-input {
-  @apply w-full p-3 rounded-lg border-[#1e1458] bg-[#18142e] placeholder:text-text focus:border-text/10 focus:ring-transparent;
+  @apply w-full rounded-xl border border-border bg-surface text-text placeholder:text-text/60;
 }
 
 /* swiper pagination */

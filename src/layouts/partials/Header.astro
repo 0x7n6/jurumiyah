@@ -1,19 +1,13 @@
 ---
+/* Bagian atas (HTML/Astro) */
 import config from '@/config/config.json';
 import menu from '@/config/menu.json';
 import NavDropDown from './NavDropDown';
+// Tambahkan Import ini agar logo berfungsi
+import ImageMod from '@/components/ImageMod.astro'; 
 
-export interface ChildNavigationLink {
-  name: string;
-  url: string;
-}
-
-export interface NavigationLink {
-  name: string;
-  url: string;
-  hasChildren?: boolean;
-  children?: ChildNavigationLink[];
-}
+export interface ChildNavigationLink { name: string; url: string; }
+export interface NavigationLink { name: string; url: string; hasChildren?: boolean; children?: ChildNavigationLink[]; }
 
 const { main }: { main: NavigationLink[] } = menu;
 const { settings } = config;
@@ -22,79 +16,216 @@ const { pathname } = Astro.url;
 
 <header
   id="main-header"
-  class={`w-full z-50 absolute bg-background/70 transition-transform duration-300 ${settings.sticky_header && 'fixed top-0 bg-background/70'}`}
+  class={`fixed top-0 z-50 w-full transition-all duration-300
+    bg-surface/80 backdrop-blur-md border-b border-border shadow-sm
+    ${settings.sticky_header && 'fixed top-0'}`}
 >
-  <nav class="navbar container">
-    {/* logo */}
-    <div class="order-0 py-3" data-aos="zoom-in-sm">
-      <a href="/">
-        <img src="/images/logozfull.png" class="w-auto h-full md:max-h-[75px] max-h-[50px]" />
+  <nav class="navbar container flex items-center justify-between h-16 md:h-20">
+    {/* LOGO & BRANDING (Diadaptasi dari Footer) */}
+    <div class="order-0" data-aos="zoom-in-sm">
+      <a href="/" class="flex items-center gap-3 hover:opacity-90 transition-opacity">
+        {/* Logo Icon */}
+        <ImageMod 
+          src={config.site.logo_single} 
+          alt="Logo" 
+          width={36} 
+          height={36} 
+          class="w-9 h-9" 
+        />
+        
+        {/* Divider Vertikal (Hidden di Mobile agar hemat tempat) */}
+        <div class="hidden md:block h-8 w-[1px] bg-border"></div>
+        
+        {/* Teks Tagline (Hidden di Mobile agar hemat tempat) */}
+        <div class="hidden md:block text-left">
+           <p class="font-bold text-base text-text leading-tight">Jurumiyah Digital</p>
+           <p class="text-[10px] text-text-muted leading-tight mt-0.5">Menghubungkan Kaidah untuk Makna</p>
+        </div>
       </a>
     </div>
-    {/* navbar toggler */}
-    <input id="nav-toggle" type="checkbox" class="hidden" />
-    <label
-      for="nav-toggle"
-      class="order-3 cursor-pointer flex items-center lg:hidden text-text-light lg:order-1"
-      data-aos="fade-up-sm"
-    >
-      <svg id="show-button" class="h-6 fill-current block" viewBox="0 0 20 20">
-        <title>Menu Open</title>
-        <path d="M0 3h20v2H0V3z m0 6h20v2H0V9z m0 6h20v2H0V0z"></path>
-      </svg>
-      <svg id="hide-button" class="h-6 fill-current hidden" viewBox="0 0 20 20">
-        <title>Menu Close</title>
-        <polygon points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2" transform="rotate(45 10 10)"
-        ></polygon>
-      </svg>
-    </label>
-    {/* /navbar toggler */}
-    <ul id="nav-menu" class="navbar-nav max-lg:shadow-lg bg-background lg:bg-transparent py-0 my-0">
-      {
-        main.map((menu, index) => (
-          <div data-aos="fade-up-sm" data-aos-delay={50 + index * 50}>
-            {menu.hasChildren ? (
-              <NavDropDown menu={menu} pathname={pathname} client:load />
-            ) : (
-              <li class="nav-item">
-                <a
-                  href={menu.url}
-                  class={`nav-link block ${(pathname === `${menu.url}/` || pathname === menu.url) && 'bg-secondary font-bold lg:rounded-2xl px-6'}`}
-                >
+
+    {/* MENU ITEMS (Desktop) */}
+    <div class="hidden lg:flex items-center gap-6">
+      <ul class="flex items-center gap-8">
+        {main.map((menu) => (
+          menu.hasChildren ? (
+            <NavDropDown menu={menu} pathname={pathname} client:load />
+          ) : (
+            <li>
+              <a href={menu.url} 
+                  class={`text-base font-bold transition-all duration-200 hover:text-secondary
+                  ${(pathname === `${menu.url}/` || pathname === menu.url) ? 'text-secondary' : 'text-text'}`}>
                   {menu.name}
-                </a>
-              </li>
-            )}
+              </a>
+            </li>
+          )
+        ))}
+      </ul>
+      
+      {/* SEPARATOR */}
+      <div class="h-6 w-[1px] bg-border mx-2"></div>
+
+      {/* THEME SWITCHER (FUWARI STYLE) */}
+      <theme-toggle class="relative group">
+        <button
+          id="theme-btn"
+          type="button"
+          class="flex items-center justify-center w-10 h-10 rounded-xl border border-border bg-card/50 text-text hover:bg-secondary/10 hover:border-secondary/50 hover:text-secondary transition-all duration-300 cursor-pointer active:scale-95 shadow-sm"
+          aria-label="Toggle Theme"
+        >
+          {/* Icon Matahari/Bulan */}
+          <i class="fa-solid fa-sun transition-transform duration-500 group-hover:rotate-180" id="theme-icon-active"></i>
+        </button>
+
+        {/* Dropdown Menu */}
+        <div 
+          id="theme-menu"
+          class="hidden absolute right-0 top-full mt-3 w-40 p-2 rounded-2xl border border-border/60 bg-white/90 dark:bg-[#1a1a1a]/90 backdrop-blur-xl shadow-2xl z-50 transform origin-top-right transition-all duration-200 animate-in fade-in zoom-in-95"
+        >
+          <div class="flex flex-col gap-1">
+            <button class="theme-opt w-full text-left px-3 py-2 rounded-xl flex items-center gap-3 text-sm font-medium transition-all duration-200 hover:bg-black/5 dark:hover:bg-white/10 text-text/80" data-value="light">
+              <i class="fa-solid fa-sun w-5 text-center"></i>
+              <span>Light</span>
+            </button>
+            <button class="theme-opt w-full text-left px-3 py-2 rounded-xl flex items-center gap-3 text-sm font-medium transition-all duration-200 hover:bg-black/5 dark:hover:bg-white/10 text-text/80" data-value="dark">
+              <i class="fa-regular fa-moon w-5 text-center"></i>
+              <span>Dark</span>
+            </button>
+            <button class="theme-opt w-full text-left px-3 py-2 rounded-xl flex items-center gap-3 text-sm font-medium transition-all duration-200 hover:bg-black/5 dark:hover:bg-white/10 text-text/80" data-value="system">
+              <i class="fa-solid fa-desktop w-5 text-center"></i>
+              <span>System</span>
+            </button>
           </div>
-        ))
-      }
-      {/* Toggle light/dark theme */}
-    </ul>
+        </div>
+      </theme-toggle>
+    </div>
+
+    {/* MOBILE TOGGLE */}
+    <label for="nav-toggle" class="lg:hidden cursor-pointer text-text p-2 hover:bg-secondary/10 rounded-md transition-colors">
+       <i class="fa-solid fa-bars text-xl"></i>
+    </label>
+    <input id="nav-toggle" type="checkbox" class="hidden" />
+    
   </nav>
 </header>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
-    const header = document.getElementById('main-header');
+  class ThemeToggle extends HTMLElement {
+    constructor() {
+      super();
+      // Binding methods agar 'this' tetap terjaga
+      this.updateUI = this.updateUI.bind(this);
+      this.toggleMenu = this.toggleMenu.bind(this);
+      this.handleOptionClick = this.handleOptionClick.bind(this);
+      this.closeMenu = this.closeMenu.bind(this);
+    }
 
-    if (!header) return;
+    connectedCallback() {
+      // Dijalankan setiap kali elemen masuk ke DOM (termasuk navigasi Astro)
+      this.btn = this.querySelector('#theme-btn');
+      this.menu = this.querySelector('#theme-menu');
+      this.icon = this.querySelector('#theme-icon-active');
+      this.options = this.querySelectorAll('.theme-opt');
 
-    let lastScrollTop = 0;
+      // Event Listeners
+      this.btn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.toggleMenu();
+      });
 
-    window.addEventListener(
-      'scroll',
-      function () {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      this.options.forEach(opt => {
+        opt.addEventListener('click', this.handleOptionClick);
+      });
 
-        if (scrollTop > lastScrollTop && scrollTop > header.offsetHeight) {
-          header.style.transform = 'translateY(-100%)';
+// Close menu when clicking outside
+this._onDocClick = (e) => {
+  const t = e.target;
+  if (t instanceof Node && !this.contains(t)) {
+    this.closeMenu();
+  }
+};
+document.addEventListener('click', this._onDocClick);
+      
+      // FIX UTAMA: Paksa update UI segera setelah load
+      this.updateUI();
+      
+      // FIX TAMBAHAN: Update lagi sedikit delay untuk memastikan Base.astro selesai
+      setTimeout(() => this.updateUI(), 50);
+    }
+
+disconnectedCallback() {
+  window.removeEventListener('theme:changed', this.updateUI);
+  if (this._onDocClick) document.removeEventListener('click', this._onDocClick);
+}
+
+
+    toggleMenu() {
+      this.menu?.classList.toggle('hidden');
+    }
+
+    closeMenu() {
+      this.menu?.classList.add('hidden');
+    }
+
+handleOptionClick(e) {
+  e.stopPropagation();
+  const target = e.currentTarget;
+  if (!(target instanceof HTMLElement)) return;
+  const value = target.getAttribute('data-value');
+
+  if (value && window.__setTheme) {
+    window.__setTheme(value);
+  }
+  this.updateUI();
+  this.closeMenu();
+}
+
+
+    updateUI() {
+      // 1. Ambil Preference User (Light/Dark/System)
+      const storedPref = localStorage.getItem('theme') || 'system';
+      
+      // 2. Ambil Visual Aktual (Dark/Light)
+      // Cek atribut HTML dulu, jika null (belum load), hitung manual
+      let visualTheme = document.documentElement.getAttribute('data-theme');
+      
+      if (!visualTheme) {
+        // Fallback Logic jika HTML attribute belum siap
+        if (storedPref === 'system') {
+           visualTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         } else {
-          header.style.transform = 'translateY(0)';
+           visualTheme = storedPref;
         }
+      }
 
-        lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
-      },
-      false
-    );
-  });
+      // 3. Update Ikon Utama
+      if (this.icon) {
+        this.icon.className = 'transition-transform duration-500 group-hover:rotate-180';
+        if (visualTheme === 'dark') {
+           this.icon.classList.add('fa-regular', 'fa-moon');
+        } else {
+           this.icon.classList.add('fa-solid', 'fa-sun');
+        }
+      }
+
+      // 4. Highlight Opsi Aktif di Dropdown
+      this.options.forEach(opt => {
+        const val = opt.getAttribute('data-value');
+        const isActive = val === storedPref;
+        
+        opt.className = 'theme-opt w-full text-left px-3 py-2 rounded-xl flex items-center gap-3 text-sm font-medium transition-all duration-200';
+        
+        if (isActive) {
+          opt.classList.add('bg-blue-50', 'text-blue-600', 'dark:bg-blue-500/20', 'dark:text-blue-400');
+        } else {
+          opt.classList.add('text-text/70', 'hover:bg-black/5', 'hover:text-text', 'dark:hover:bg-white/10');
+        }
+      });
+    }
+  }
+
+  // Registrasi Custom Element (Cek dulu agar tidak error saat navigasi balik)
+  if (!customElements.get('theme-toggle')) {
+    customElements.define('theme-toggle', ThemeToggle);
+  }
 </script>

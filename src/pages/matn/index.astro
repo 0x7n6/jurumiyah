@@ -6,7 +6,6 @@ import { render } from 'astro:content';
 import SidebarTocbotMatn from '@/components/SidebarTocbotMatn.astro';
 
 const mainMatnId = 'matn';
-
 const matnEntry = await getEntry('matns', mainMatnId);
 
 if (!matnEntry) {
@@ -18,26 +17,30 @@ const { title, meta_title, description, hero, image } = matnEntry.data;
 ---
 
 <Base title={title} meta_title={meta_title} description={description} image={image}>
-  <section class="section pt-48">
-    <div>
-      <div class="max-w-2xl mx-auto text-center">
-        {hero?.title && <h2 class="mb-4 font-bold" data-aos="fade-up-sm" set:html={markdownify(hero?.title)} />}
-        {hero?.content && <p class="mb-2" set:html={markdownify(hero.content)} data-aos="fade-up-sm" />}
-        {hero?.update && <p class="mb-16" set:html={markdownify(hero.update)} data-aos="fade-up-sm" />}
+  <section class="section pt-32 lg:pt-48 pb-20">
+    <div class="container px-4">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        {hero?.title && <h2 class="mb-4 text-4xl font-bold text-text" data-aos="fade-up-sm" set:html={markdownify(hero?.title)} />}
+        {hero?.content && <p class="mb-2 text-text-muted text-lg" set:html={markdownify(hero.content)} data-aos="fade-up-sm" />}
+        {hero?.update && <p class="mb-4 text-sm text-secondary" set:html={markdownify(hero.update)} data-aos="fade-up-sm" />}
       </div>
 
-      <div class="flex flex-row px-4 md:px-0 justify-center gap-2">
-        <SidebarTocbotMatn />
+      <div class="flex flex-col lg:flex-row justify-center gap-8 items-start">
+        <aside class="hidden lg:block w-full lg:w-[300px] shrink-0" data-aos="fade-right-sm">
+           <SidebarTocbotMatn />
+        </aside>
+
+        {/* REVISI: Container Card Utama */}
         <div
-          class="max-w-6xl rounded-2xl md:rounded-[32px] p-5 md:px-[34px] md:py-[24px] bg-gradient"
-          data-aos="fade-up-sm"
+        class="max-w-6xl rounded-2xl md:rounded-[32px] p-5 md:px-[34px] md:py-[24px] 
+        bg-card border border-border shadow-xl backdrop-blur-md
+        transition-colors duration-300"
+        data-aos="fade-up-sm"
         >
-          <div class="row justify-center">
-            <div class="col-12">
-              <div class="content" data-aos="fade-up-sm">
-                <Content />
-              </div>
-            </div>
+      <div class="row justify-center">
+        <div class="col-12">
+          <div class="content prose max-w-none dark:prose-invert" data-aos="fade-up-sm">
+              <Content />
           </div>
         </div>
       </div>

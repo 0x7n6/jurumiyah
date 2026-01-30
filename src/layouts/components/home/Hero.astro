@@ -16,19 +16,18 @@ const image = hero.image;
 ---
 
 <section style=`--hero-image: url('${image}');` class="bg-[image:var(--hero-image)] bg-cover bg-center">
-  <div class="py-56 bg-black/70 h-full">
+  <div class="py-56 bg-background/85 h-full">
     <div class="container mx-auto text-center px-4 py-16">
       <h1
         set:html={markdownify(hero.title)}
-        class="text-5xl md:text-7xl font-bold text-text-light mb-6 leading-28 font-secondary"
+        class="text-5xl md:text-7xl font-bold text-text mb-6 leading-28 font-secondary"
         data-aos="fade-up-sm"
       />
-      <p class="text-lg md:text-xl text-text-light mb-8" data-aos="fade-up-sm" data-aos-delay="50">
+      <p class="text-lg md:text-xl text-text-muted mb-8" data-aos="fade-up-sm" data-aos-delay="50">
         <span class="text-secondary font-bold">{markdownify(highlightSubs)}</span>
         {markdownify(subs)}
       </p>
 
-      <!-- Search bar -->
       <SearchBar client:load />
     </div>
   </div>

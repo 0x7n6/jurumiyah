@@ -1,55 +1,129 @@
 @import "tailwindcss";
+
+/* 1. VARIANT SETUP */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* 2. PLUGINS */
 @plugin "../tailwind-plugin/tw-theme.mjs";
 @plugin "../tailwind-plugin/tw-bs-grid.mjs";
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
 
+/* 3. THEME CONFIGURATION */
+@theme {
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-tertiary: var(--color-tertiary);
+  --color-accent: var(--color-accent);
+
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-card: var(--color-card);
+  --color-body: var(--color-body);
+  --color-border: var(--color-border);
+
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+
+  /* Legacy */
+  --color-text-light: var(--color-text-light);
+  --color-text-dark: var(--color-text-dark);
+}
+
+/* 4. PALET WARNA (aman tetap di @layer base karena ini bukan @utility) */
+@layer base {
+  :root {
+    color-scheme: light;
+
+    --background: #f3f4f6;
+    --foreground: #111827;
+
+    --color-primary: #1c1d21;
+    --color-secondary: #dd3030;
+    --color-tertiary: #6b6664;
+    --color-accent: #b8ad83;
+
+    --color-background: var(--background);
+    --color-body: var(--background);
+    --color-surface: rgba(255, 255, 255, 0.85);
+    --color-card: #ffffff;
+    --color-border: #e5e7eb;
+
+    --color-text: var(--foreground);
+    --color-text-muted: #6b7280;
+
+    --color-text-light: #6b7280;
+    --color-text-dark: #000000;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #050505;
+    --foreground: #f3f4f6;
+
+    --color-primary: #ffffff;
+    --color-secondary: #f87171;
+    --color-tertiary: #a8a29e;
+    --color-accent: #d7d1b5;
+
+    --color-background: var(--background);
+    --color-body: var(--background);
+    --color-surface: rgba(18, 18, 18, 0.85);
+    --color-card: rgba(30, 30, 30, 0.7);
+    --color-border: rgba(255, 255, 255, 0.15);
+
+    --color-text: var(--foreground);
+    --color-text-muted: #9ca3af;
+
+    --color-text-light: #d1d5db;
+    --color-text-dark: #ffffff;
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+}
+
+/* 5. IMPORTS (✅ TOP-LEVEL ONLY, biar @utility di utilities.css gak “nested”) */
+@import "./app.css";
+@import "./tocbot.css";
+@import "./tocbot-matn.css";
 @import "./safe.css";
 @import "./utilities.css";
+@import "./base.css";
+@import "./components.css";
+@import "./navigation.css";
+@import "./buttons.css";
+@import "./animation.css";
 
-@layer base {
-    @import "./base.css";
-}
-
-@layer components {
-    @import "./components.css";
-    @import "./navigation.css";
-    @import "./buttons.css";
-    @import "./animation.css";
-    @import "./animation.css";
-}
-
-@theme {
-    --breakpoint-sm: 540px;
-    --color-secondary: #dd3030;
-    --color-primary: #1c1d21;
-    --color-background: #212121;
-    --color-tertiary: #888381;
-    --color-accent: #d7d1b5;
-    --shadow: 0px 4px 40px rgba(0, 0, 0, 0.05);
-    --radius-sm: 4px;
-    --radius: 6px;
-    --radius-lg: 12px;
-    --radius-xl: 16px;
-    --font-secondary: "Amiri", serif;
-}
-
+/* 6. FONTS & HELPERS */
 @font-face {
-    font-family: "Amiri";
-    font-style: normal;
-    font-weight: 400;
-    src: url(https://fonts.gstatic.com/s/amiri/v17/J7acnpd8CGxBHpUrhL0k.woff2) format("woff2");
-    unicode-range: U+000-5FF;
+  font-family: "Amiri";
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/amiri/v17/J7acnpd8CGxBHpUrhL0k.woff2)
+    format("woff2");
+  unicode-range: U+000-5FF;
 }
 
-.table-markdown>thead>tr>th {
-    @apply text-primary;
+.table-markdown > thead > tr > th {
+  color: var(--color-primary);
 }
-
-.table-markdown>tbody>tr>td {
-    @apply text-white;
+.table-markdown > tbody > tr > td {
+  color: var(--color-text);
 }
 
 .input-contact {
-    @apply placeholder:text-accent/60 bg-gradient-to-br from-primary/98 to-primary/89 rounded-2xl w-full px-8 py-3 ring-0 focus:ring-accent focus:ring-1 border-accent outline-none focus:outline-none text-accent;
+  @apply rounded-2xl w-full px-8 py-3 ring-0 focus:ring-1 outline-none focus:outline-none;
+  background-image: linear-gradient(
+    to bottom right,
+    rgba(28, 29, 33, 0.98),
+    rgba(28, 29, 33, 0.89)
+  );
+  color: #d7d1b5;
+  border: 1px solid var(--color-accent);
 }

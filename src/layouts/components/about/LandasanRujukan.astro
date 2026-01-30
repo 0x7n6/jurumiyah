@@ -1,41 +1,30 @@
 ---
 import { markdownify } from '@/lib/utils/textConverter';
-import ImageMod from '../ImageMod.astro';
-import { Image as AstroImage } from 'astro:assets';
-
-interface Section {
-  title: string;
-  icon: string;
-  body: string;
-}
-
-type Props = {
-  section: Section;
-  index: number;
-};
-
+interface Section { title: string; icon: string; body: string; }
+type Props = { section: Section; index: number; };
 const { section, index } = Astro.props;
 
 const imagePath = () => {
   switch (section.icon) {
-    case 'BooksJurmiyah':
-      return '/images/books-jurumiyah.png';
-    case 'rd':
-      return '/images/rd.png';
-    default:
-      return '/images/books-jurumiyah.png'; // Atau gambar placeholder lain
+    case 'BooksJurmiyah': return '/images/books-jurumiyah.png';
+    case 'rd': return '/images/rd.png';
+    default: return '/images/books-jurumiyah.png';
   }
 };
 ---
 
 <div class="w-full max-w-[500px]" data-aos="fade-up-sm" data-aos-delay={250 + index * 100}>
   <div
-    class="max-w-full bg-gradient hover:scale-102 transition-all duration-300 rounded-xl overflow-hidden h-full max-h-[500px]"
+    class="max-w-full bg-card border border-border shadow-sm hover:scale-[1.02] transition-all duration-300 rounded-2xl overflow-hidden h-full flex flex-col"
   >
-    <div class="flex flex-col justify- items-center gap-4 p-4">
-      <img class="w-auto h-full max-h-[300px]" src={imagePath()} />
-      <p class="font-bold text-center" set:html={markdownify(section.title)} />
-      <p class="italic text-center text-accent" set:html={markdownify(section.body)} />
+    <div class="flex flex-col items-center gap-6 p-8 h-full">
+      <div class="h-[200px] flex items-center justify-center">
+         <img class="w-auto h-full object-contain" src={imagePath()} alt={section.title} />
+      </div>
+      <div class="text-center mt-auto space-y-2">
+         <p class="font-bold text-xl text-text" set:html={markdownify(section.title)} />
+         <p class="text-text-muted text-sm leading-relaxed" set:html={markdownify(section.body)} />
+      </div>
     </div>
   </div>
 </div>

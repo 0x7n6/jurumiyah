@@ -4,31 +4,27 @@ import { FaDev } from 'react-icons/fa';
 
 interface Kontribusi {
   title: string;
-  body: {
-    repo: string;
-    info: string;
-  };
+  body: { repo: string; info: string; };
 }
-
-type Props = {
-  kontribusi: Kontribusi;
-};
-
+type Props = { kontribusi: Kontribusi; };
 const { kontribusi } = Astro.props;
 ---
 
-<div class="container hover:scale-102 transition-all duration-300">
+<div class="container hover:scale-[1.01] transition-all duration-300">
+  {/* UPDATE: Pakai bg-card dan border */}
   <div
-    class="relative flex flex-col items-center justify-center mt-10 gap-4 bg-primary p-8 rounded-3xl overflow-hidden text-lg"
+    class="relative flex flex-col items-center justify-center mt-10 gap-6 bg-card border border-border shadow-lg p-10 rounded-3xl overflow-hidden text-lg group"
     data-aos="fade-up-sm"
   >
-    <FaDev className="text-accent md:size-40 size-30" />
+    <FaDev className="text-text-muted/20 md:size-40 size-30 group-hover:text-secondary/20 transition-colors duration-500" />
 
-    <p class="text-center text-accent" data-aos="fade-up-sm" set:html={markdownify(kontribusi.body.info)} />
-    <p
-      class="text-center text-sm hover:text-accent/50"
-      data-aos="fade-up-sm"
-      set:html={markdownify(kontribusi.body.repo)}
-    />
+    <div class="relative z-10 space-y-2 text-center">
+      <p class="text-text font-medium" data-aos="fade-up-sm" set:html={markdownify(kontribusi.body.info)} />
+      <p
+        class="text-sm text-secondary hover:text-secondary/80 font-bold cursor-pointer"
+        data-aos="fade-up-sm"
+        set:html={markdownify(kontribusi.body.repo)}
+      />
+    </div>
   </div>
 </div>

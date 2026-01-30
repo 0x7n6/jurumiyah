@@ -4,35 +4,24 @@ import { PiArrowsInSimpleBold } from 'react-icons/pi';
 import { FaSearch } from 'react-icons/fa';
 import { RiUserCommunityFill } from 'react-icons/ri';
 
-interface Section {
-  title: string;
-  icon: string;
-  body: string;
-}
-
-type Props = {
-  section: Section;
-  index: number;
-};
-
+interface Section { title: string; icon: string; body: string; }
+type Props = { section: Section; index: number; };
 const { section, index } = Astro.props;
 
-const iconComponents = {
-  RiFocus2Fill: RiFocus2Fill,
-  PiArrowsInSimpleBold: PiArrowsInSimpleBold,
-  FaSearch: FaSearch,
-  RiUserCommunityFill: RiUserCommunityFill,
-};
-
+const iconComponents = { RiFocus2Fill, PiArrowsInSimpleBold, FaSearch, RiUserCommunityFill };
 const IconComponent = iconComponents[section.icon as keyof typeof iconComponents];
 ---
 
 <div class="w-full max-w-[500px]" data-aos="fade-up-sm" data-aos-delay={250 + index * 100}>
-  <div class="max-w-full bg-gradient hover:scale-102 transition-all duration-300 rounded-xl overflow-hidden">
-    <div class="flex flex-col justify-center items-center gap-4 p-4">
-      {IconComponent && <IconComponent className="w-12 h-12 text-white" />}
-      <p class="font-bold text-center">{section.title}</p>
-      <p class="italic text-center text-accent">{section.body}</p>
+  {/* HAPUS bg-gradient, gunakan bg-card + border */}
+  <div class="max-w-full bg-card border border-border shadow-sm hover:scale-[1.02] transition-all duration-300 rounded-xl overflow-hidden group">
+    <div class="flex flex-col justify-center items-center gap-4 p-6">
+      <div class="p-3 rounded-xl bg-secondary/10 text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+         {IconComponent && <IconComponent className="w-10 h-10" />}
+      </div>
+      {/* Ubah text-white -> text-text */}
+      <p class="font-bold text-center text-text text-lg">{section.title}</p>
+      <p class="italic text-center text-text-muted text-sm">{section.body}</p>
     </div>
   </div>
 </div>
